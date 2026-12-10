@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000016">
+<title>باقات الإنترنت</title>
+<meta name="description" content="اختار باقة النت اللي تناسبك وابعت طلبك على واتساب في ثانية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000016;
+  --card:#0a1030;
+  --card2:#0d1538;
+  --line:rgba(58,108,244,.22);
+  --accent:#3a6cf4;
+  --accent2:#601cfc;
+  --text:#eef1ff;
+  --muted:#9aa6cf;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo','Tajawal',system-ui,'Segoe UI',Tahoma,Arial,sans-serif;
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+  padding-bottom:30px;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(620px 340px at 88% -8%, rgba(58,108,244,.30), transparent 70%),
+    radial-gradient(520px 320px at -5% 8%, rgba(96,28,252,.18), transparent 70%);
+}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 16px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:11px;padding:18px 0 4px}
+.logo{
+  width:44px;height:44px;border-radius:14px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px -12px rgba(58,108,244,.9);
+}
+.logo svg{width:23px;height:23px;fill:#fff}
+.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.2px}
+.brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}
+.sec-head h2{margin:0;font-size:16px;font-weight:800;position:relative;padding-inline-start:12px}
+.sec-head h2::before{
+  content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);
+  width:4px;height:16px;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--accent2));
+}
+.note{
+  margin:0 0 12px;font-size:12px;line-height:1.7;color:#ffd9a0;
+  background:rgba(255,193,94,.08);border:1px solid rgba(255,193,94,.28);
+  border-radius:12px;padding:9px 11px;
+}
+.note[hidden]{display:none}
+
+/* ---------- cards ---------- */
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;display:flex;flex-direction:column;gap:10px;
+  transition:border-color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+.card.feat{border-color:rgba(58,108,244,.62);box-shadow:0 0 0 1px rgba(58,108,244,.22),0 16px 34px -22px rgba(58,108,244,.95)}
+.card.chosen{border-color:var(--accent);box-shadow:0 0 0 2px rgba(58,108,244,.45)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card h3{margin:0;font-size:16.5px;font-weight:800;line-height:1.4}
+.tag-feat{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;
+  background:rgba(58,108,244,.18);color:#bcd0ff;border:1px solid rgba(58,108,244,.4);
+}
+.tag-sample{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;
+  background:rgba(255,193,94,.12);color:#ffd9a0;border:1px solid rgba(255,193,94,.3);
+}
+.price{font-size:27px;font-weight:800;line-height:1.15;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;white-space:nowrap}
+.price .amount{font-size:27px;font-weight:800}
+.price small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(58,108,244,.13);color:#c9d6ff;border:1px solid rgba(58,108,244,.24)}
+.card-notes{margin:0;font-size:12.5px;color:var(--muted)}
+.card-notes:empty{display:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  min-height:52px;width:100%;border:0;border-radius:14px;
+  font:inherit;font-size:15.5px;font-weight:800;color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--accent),#2a52d6);
+  box-shadow:0 12px 26px -18px rgba(58,108,244,1);
+  transition:transform .12s ease, filter .18s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.wa{background:linear-gradient(135deg,#25d366,#0f8a72);box-shadow:0 12px 26px -18px rgba(37,211,102,1);margin-top:16px}
+.btn svg{width:19px;height:19px;fill:currentColor}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* ---------- order box ---------- */
+.order{
+  margin-top:24px;padding:16px;border-radius:20px;
+  background:linear-gradient(180deg,#070d29,#0b1338);
+  border:1px solid var(--line);
+}
+.order h2{margin:0 0 4px;font-size:16px;font-weight:800}
+.order .sub{margin:0;font-size:12.5px;color:var(--muted)}
+.sel{
+  margin-top:12px;padding:12px;border-radius:14px;font-size:13.5px;
+  border:1px dashed rgba(140,160,235,.38);background:rgba(58,108,244,.06);color:var(--muted);
+}
+.sel.has{border-style:solid;border-color:rgba(58,108,244,.55);color:var(--text)}
+.sel b{font-weight:800}
+.sel-line{line-height:1.5}
+.sel-bits{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sel-bit{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(58,108,244,.16);border:1px solid rgba(58,108,244,.3);color:#cdd9ff;white-space:nowrap}
+.field{margin-top:14px}
+label{display:block;font-size:13px;font-weight:600;color:#c6d0f5;margin-bottom:6px}
+input{
+  width:100%;min-height:52px;border-radius:14px;padding:0 14px;
+  border:1px solid rgba(120,140,220,.28);background:#050a22;color:#fff;
+  font-family:inherit;font-size:16px;font-weight:600;
+}
+input::placeholder{color:#6b76a3;font-weight:400}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(58,108,244,.22)}
+input.bad{border-color:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.15)}
+.err{display:none;margin:6px 0 0;font-size:12.5px;font-weight:600;color:#ff9b9b}
+.err.show{display:block}
+
+/* ---------- footer ---------- */
+footer{margin-top:26px;text-align:center;font-size:12px;color:#7d88b5;line-height:1.9}
+footer a{color:#a8bcff;text-decoration:none;font-weight:700}
+.foot-note{margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 20.5a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4Zm0-6.6c1.5 0 2.9.6 3.9 1.6l1.6-1.6a8 8 0 0 0-11 0l1.6 1.6c1-1 2.4-1.6 3.9-1.6Zm0-5.2c2.9 0 5.5 1.1 7.4 3l1.6-1.6a12.6 12.6 0 0 0-18 0l1.6 1.6c1.9-1.9 4.5-3 7.4-3Z"/></svg>
+    </div>
+    <div class="brand">
+      <h1 id="brand-name">باقات الإنترنت</h1>
+      <p id="brand-tag">اختار الباقة وابعت طلبك على واتساب في ثانية</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="cat-title">
+    <div class="sec-head">
+      <h2 id="cat-title">الباقات المتاحة</h2>
+    </div>
+    <p class="note" id="data-note" hidden></p>
+    <div class="cards" id="catalog" aria-live="polite"></div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <h2 id="order-title">أكد طلبك</h2>
+    <p class="sub">اكتب اسمك ورقمك، وهنفتحلك واتساب برسالة جاهزة فيها الباقة اللي اختارتها.</p>
+
+    <div class="sel" id="sel-box">لسه مختارتش باقة، دوس «اطلب الباقة» على أي باقة من فوق.</div>
+
+    <form id="order-form" novalidate>
+      <div class="field">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك" enterkeyhint="next">
+        <p class="err" id="name-err">اكتب اسمك (حرفين على الأقل).</p>
+      </div>
+
+      <div class="field">
+        <label for="phone">رقم الموبايل</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" enterkeyhint="send">
+        <p class="err" id="phone-err">اكتب رقم موبايل صح، مثال: 01012345678</p>
+      </div>
+
+      <p class="err" id="pkg-err">اختار باقة من فوق الأول.</p>
+
+      <button class="btn wa" type="submit" id="submit-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.4-2.9 10 10 0 0 1-2-3.2c-.2-.6-.2-1.2 0-1.7.2-.4.7-1 .9-1.2.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.1-.3.3-.1.5.5.9 1.1 1.6 1.9 2.1.5.4 1 .6 1.3.7.2.1.4.1.6-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.4.1.2.1.7-.1 1.3Z"/></svg>
+        ابعت الطلب على واتساب
+      </button>
+    </form>
+  </section>
+
+  <footer>
+    <a id="foot-wa" href="#" rel="noopener">كلمني على واتساب</a>
+    <p class="foot-note" id="foot-note">الأسعار قابلة للتغيير، والتفعيل بعد تأكيد الطلب على واتساب.</p>
+  </footer>
+
+</div>
+
+<!-- إعدادات الموقع (رقم الواتساب ولينك الشيت) -->
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ============ الإعدادات الافتراضية ============ */
+  var DEFAULT_CFG = {
+    brandName: 'باقات الإنترنت',
+    tagline: 'اختار الباقة وابعت طلبك على واتساب في ثانية',
+    whatsappNumber: '201109247309',  /* الافتراضي، ويتغيّر من config.js */
+    currency: 'ج.م',
+    sheetUrl: '',                /* لينك جوجل شيت الباقات */
+    sheetName: '',               /* اسم الشيت لو مش أول واحد */
+    footerNote: 'الأسعار قابلة للتغيير، والتفعيل بعد تأكيد الطلب على واتساب.'
+  };
+
+  var CFG = {};
+  Object.keys(DEFAULT_CFG).forEach(function (k) { CFG[k] = DEFAULT_CFG[k]; });
+  var user = window.SITE_CONFIG || {};
+  Object.keys(user).forEach(function (k) {
+    if (user[k] !== undefined && user[k] !== null) CFG[k] = user[k];
+  });
+
+  /* ============ باقات تجريبية (تظهر لو مفيش شيت) ============ */
+  var SAMPLES = [
+    { name: 'باقة يومية', price: '10', gb: '1 جيجا', duration: 'يوم', notes: 'مناسبة لاستخدام يوم واحد' },
+    { name: 'باقة أسبوعية', price: '45', gb: '7 جيجا', duration: 'أسبوع', notes: 'لحد 7 أيام' },
+    { name: 'باقة شهرية', price: '140', gb: '20 جيجا', duration: 'شهر', notes: 'الأكثر استخدامًا' },
+    { name: 'باقة شهرية بلس', price: '220', gb: '40 جيجا', duration: 'شهر', notes: 'للاستخدام الكتير', featured: true },
+    { name: 'باقة نت ومكالمات', price: '95', gb: '12 جيجا', duration: 'شهر', notes: 'مع دقايق مكالمات' }
+  ];
+
+  var state = { packages: [], selected: null, usingSamples: false };
+
+  /* ============ أدوات ============ */
+  function norm(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[\s_\-–—.:()\/\\]+/g, '')
+      .toLowerCase();
+  }
+
+  var ALIASES = {
+    name: ['الباقة', 'اسم الباقة', 'الباقه', 'باقة', 'الاسم', 'name', 'package', 'title'],
+    price: ['السعر', 'سعر', 'سعرالباقة', 'price', 'cost'],
+    gb: ['الجيجا', 'جيجا', 'الجيجابايت', 'جيجابايت', 'الحجم', 'gb', 'data', 'quota'],
+    duration: ['المدة', 'مدة', 'مده', 'الصلاحية', 'صلاحية', 'duration', 'period', 'validity'],
+    notes: ['ملاحظات', 'ملاحظة', 'تفاصيل', 'وصف', 'الوصف', 'notes', 'note', 'description'],
+    featured: ['مميزة', 'مميز', 'مميزه', 'الأكثر طلبا', 'الاكثر طلبا', 'الأكثر مبيعا', 'featured', 'popular', 'best']
+  };
+  var IDX = {};
+  Object.keys(ALIASES).forEach(function (k) { IDX[k] = ALIASES[k].map(norm); });
+
+  function cellText(cell) {
+    if (!cell) return '';
+    if (cell.f != null && cell.f !== '') return String(cell.f);
+    if (cell.v == null) return '';
+    return String(cell.v);
+  }
+
+  function isYes(txt) {
+    var n = norm(txt);
+    return ['نعم', 'ايوه', 'صح', '1', 'true', 'yes', 'y', 'x', '✓', '✔'].indexOf(n) !== -1;
+  }
+
+  function plainNumber(txt) {
+    return /^\d+(\.\d+)?$/.test(String(txt).trim());
+  }
+
+  function fmtPrice(txt) {
+    var t = String(txt == null ? '' : txt).trim();
+    if (!t) return '';
+    return plainNumber(t) ? t + ' ' + CFG.currency : t;
+  }
+
+  function fmtGb(txt) {
+    var t = String(txt == null ? '' : txt).trim();
+    if (!t) return '';
+    return plainNumber(t) ? t + ' جيجا' : t;
+  }
+
+  /* ============ قراءة الشيت (gviz JSONP) ============ */
+  function gvizUrl(input, sheetName) {
+    input = String(input || '').trim();
+    if (!input) return null;
+    if (/\/gviz\/tq/.test(input)) return input;                 /* لينك gviz جاهز */
+    if (/\/d\/e\//.test(input)) return null;                    /* لينك Publish to web: مش مدعوم */
+    var m = input.match(/\/d\/([A-Za-z0-9_-]{20,})/);
+    var id = m ? m[1] : (/^[A-Za-z0-9_-]{20,}$/.test(input) ? input : null);
+    if (!id) return null;
+    var url = 'https://docs.google.com/spreadsheets/d/' + id + '/gviz/tq?tqx=out:json&headers=1';
+    if (sheetName) url += '&sheet=' + encodeURIComponent(sheetName);
+    return url;
+  }
+
+  function findCol(labels, key) {
+    for (var i = 0; i < labels.length; i++) {
+      if (IDX[key].indexOf(labels[i]) !== -1) return i;
+    }
+    return -1;
+  }
+
+  function parseGviz(table) {
+    if (!table || !table.cols) return [];
+    var labels = table.cols.map(function (c) { return norm(c && c.label); });
+    var iName = findCol(labels, 'name');
+    var iPrice = findCol(labels, 'price');
+    if (iName === -1) return [];                    /* مفيش عمود «الباقة» */
+    var iGb = findCol(labels, 'gb');
+    var iDur = findCol(labels, 'duration');
+    var iNotes = findCol(labels, 'notes');
+    var iFeat = findCol(labels, 'featured');
+    var out = [];
+    (table.rows || []).forEach(function (row) {
+      var cells = (row && row.c) || [];
+      var name = cellText(cells[iName]).trim();
+      if (!name) return;
+      var price = iPrice > -1 ? cellText(cells[iPrice]).trim() : '';
+      out.push({
+        name: name,
+        price: price,
+        gb: iGb > -1 ? cellText(cells[iGb]).trim() : '',
+        duration: iDur > -1 ? cellText(cells[iDur]).trim() : '',
+        notes: iNotes > -1 ? cellText(cells[iNotes]).trim() : '',
+        featured: iFeat > -1 ? isYes(cellText(cells[iFeat])) : false
+      });
+    });
+    return out;
+  }
+
+  function setNote(kind) {
+    var note = document.getElementById('data-note');
+    if (!note) return;
+    var msg = '';
+    if (kind === 'pubhtml') {
+      msg = 'لينك الشيت اللي في الإعدادات من نوع «Publish to web» ومش بيتقرأ. استخدم لينك «Share ← Anyone with the link» بدلًا منه.';
+    } else if (kind === 'badlink') {
+      msg = 'لينك الشيت في الإعدادات مش مفهوم. حط لينك الشيت زي ما هو من «Share».';
+    } else if (kind === 'empty') {
+      msg = 'الشيت متقريش (مفيش صفوف أو أسماء الأعمدة مختلفة). الباقات اللي تحت أمثلة للتوضيح.';
+    } else if (kind !== 'sheet') {
+      msg = 'الباقات اللي تحت أمثلة للتوضيح، مش باقاتك الحقيقية. أول ما تحط لينك الشيت بتاعك في config.js هتظهر باقاتك هنا.';
+    }
+    if (msg) { note.textContent = msg; note.hidden = false; }
+    else { note.textContent = ''; note.hidden = true; }
+  }
+
+  function loadSheet() {
+    var url = gvizUrl(CFG.sheetUrl, CFG.sheetName);
+    if (!CFG.sheetUrl) { render(SAMPLES, true); setNote('none'); return; }
+    if (!url) {
+      var kind = /\/d\/e\//.test(String(CFG.sheetUrl)) ? 'pubhtml' : 'badlink';
+      render(SAMPLES, true); setNote(kind); return;
+    }
+
+    var settled = false;
+    var timer = setTimeout(function () { finish('timeout'); }, 9000);
+
+    function finish(kind, pkgs) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (pkgs && pkgs.length) { render(pkgs, false); setNote('sheet'); }
+      else { render(SAMPLES, true); setNote(kind === 'empty' ? 'empty' : 'none'); }
+    }
+
+    window.google = window.google || {};
+    window.google.visualization = window.google.visualization || {};
+    window.google.visualization.Query = window.google.visualization.Query || {};
+    window.google.visualization.Query.setResponse = function (resp) {
+      if (settled) return;
+      var pkgs = [];
+      try { pkgs = parseGviz(resp && resp.table); } catch (e) { pkgs = []; }
+      finish(pkgs.length ? 'sheet' : 'empty', pkgs);
+    };
+
+    var s = document.createElement('script');
+    s.src = url;
+    s.async = true;
+    s.onerror = function () { finish('error'); };
+    document.head.appendChild(s);
+  }
+
+  /* ============ رسم الباقات ============ */
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function render(pkgs, isSample) {
+    state.packages = pkgs;
+    state.usingSamples = !!isSample;
+    var box = document.getElementById('catalog');
+    box.innerHTML = '';
+
+    pkgs.forEach(function (p, i) {
+      var card = el('article', 'card' + (p.featured ? ' feat' : ''));
+      card.setAttribute('data-i', String(i));
+
+      var head = el('div', 'card-head');
+      head.appendChild(el('h3', null, p.name));
+      if (isSample) head.appendChild(el('span', 'tag-sample', 'مثال'));
+      else if (p.featured) head.appendChild(el('span', 'tag-feat', 'الأكثر طلبًا'));
+      card.appendChild(head);
+
+      var price = el('div', 'price');
+      if (plainNumber(p.price)) {
+        price.appendChild(el('span', 'amount', String(p.price).trim()));
+        price.appendChild(el('small', null, CFG.currency));
+      } else {
+        price.appendChild(document.createTextNode(p.price || '-'));
+      }
+      card.appendChild(price);
+
+      if (p.gb || p.duration) {
+        var chips = el('div', 'chips');
+        if (p.gb) chips.appendChild(el('span', 'chip', fmtGb(p.gb)));
+        if (p.duration) chips.appendChild(el('span', 'chip', p.duration));
+        card.appendChild(chips);
+      }
+
+      if (p.notes) card.appendChild(el('p', 'card-notes', p.notes));
+
+      var btn = el('button', 'btn', 'اطلب الباقة');
+      btn.type = 'button';
+      btn.addEventListener('click', function () { selectPackage(i); });
+      card.appendChild(btn);
+
+      box.appendChild(card);
+    });
+
+    if (state.selected) {
+      var i = state.packages.indexOf(state.selected);
+      if (i === -1) { state.selected = null; updateSel(); }
+      else markChosen(i);
+    }
+  }
+
+  function markChosen(i) {
+    var cards = document.querySelectorAll('#catalog .card');
+    for (var k = 0; k < cards.length; k++) {
+      cards[k].classList.toggle('chosen', k === i);
+    }
+  }
+
+  function updateSel() {
+    var box = document.getElementById('sel-box');
+    var p = state.selected;
+    if (!p) {
+      box.className = 'sel';
+      box.textContent = 'لسه مختارتش باقة، دوس «اطلب الباقة» على أي باقة من فوق.';
+      return;
+    }
+    box.className = 'sel has';
+    box.innerHTML = '';
+    var line = el('div', 'sel-line');
+    line.appendChild(document.createTextNode('الباقة المختارة: '));
+    line.appendChild(el('b', null, p.name));
+    box.appendChild(line);
+
+    var bits = [];
+    if (p.price) bits.push(fmtPrice(p.price));
+    if (p.gb) bits.push(fmtGb(p.gb));
+    if (p.duration) bits.push(p.duration);
+    if (bits.length) {
+      var row = el('div', 'sel-bits');
+      bits.forEach(function (b) { row.appendChild(el('span', 'sel-bit', b)); });
+      box.appendChild(row);
+    }
+  }
+
+  function selectPackage(i) {
+    state.selected = state.packages[i] || null;
+    markChosen(i);
+    updateSel();
+    var order = document.getElementById('order');
+    try { order.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { order.scrollIntoView(); }
+  }
+
+  /* ============ واتساب ============ */
+  function waNumber(raw) {
+    var d = String(raw || '').replace(/[^0-9]/g, '');
+    if (!d) return '';
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.length === 11 && d.charAt(0) === '0') d = '20' + d.slice(1);
+    return d;
+  }
+
+  function buildMessage(pkg, name, phone) {
+    var lines = [
+      'السلام عليكم 👋',
+      'عايز أطلب باقة نت:',
+      '• الباقة: ' + pkg.name
+    ];
+    if (pkg.price) lines.push('• السعر: ' + fmtPrice(pkg.price));
+    if (pkg.gb) lines.push('• الجيجا: ' + fmtGb(pkg.gb));
+    if (pkg.duration) lines.push('• المدة: ' + pkg.duration);
+    lines.push('');
+    lines.push('الاسم: ' + name);
+    lines.push('رقم الموبايل: ' + phone);
+    return lines.join('\n');
+  }
+
+  function buildWaLink(pkg, name, phone) {
+    var num = waNumber(CFG.whatsappNumber);
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(buildMessage(pkg, name, phone));
+  }
+
+  /* ============ النموذج ============ */
+  function showErr(id, show) {
+    var e = document.getElementById(id);
+    if (!e) return;
+    e.classList.toggle('show', !!show);
+  }
+
+  function bindForm() {
+    var form = document.getElementById('order-form');
+    var nameIn = document.getElementById('name');
+    var phoneIn = document.getElementById('phone');
+
+    [nameIn, phoneIn].forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        inp.classList.remove('bad');
+        showErr(inp.id + '-err', false);
+        showErr('pkg-err', false);
+      });
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = nameIn.value.trim();
+      var phone = phoneIn.value.trim();
+      var digits = phone.replace(/[^0-9]/g, '');
+      var ok = true;
+
+      if (name.length < 2) { nameIn.classList.add('bad'); showErr('name-err', true); ok = false; }
+      if (digits.length < 8 || digits.length > 15) { phoneIn.classList.add('bad'); showErr('phone-err', true); ok = false; }
+
+      if (!state.selected) {
+        showErr('pkg-err', true);
+        var cat = document.getElementById('cat-title');
+        if (cat) cat.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ok = false;
+      }
+
+      if (!ok) return;
+
+      var url = buildWaLink(state.selected, name, phone);
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
+    });
+  }
+
+  /* ============ التشغيل ============ */
+  function init() {
+    document.title = CFG.brandName || document.title;
+    var b = document.getElementById('brand-name');
+    var t = document.getElementById('brand-tag');
+    if (b && CFG.brandName) b.textContent = CFG.brandName;
+    if (t && CFG.tagline) t.textContent = CFG.tagline;
+    var f = document.getElementById('foot-note');
+    if (f && CFG.footerNote) f.textContent = CFG.footerNote;
+
+    var num = waNumber(CFG.whatsappNumber);
+    var wa = document.getElementById('foot-wa');
+    if (wa) {
+      if (num) {
+        wa.href = 'https://wa.me/' + num;
+        wa.target = '_blank';
+        wa.textContent = 'كلمني على واتساب';
+      } else {
+        wa.style.display = 'none';
+      }
+    }
+
+    updateSel();
+    bindForm();
+    loadSheet();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  /* للاختبار والتطوير */
+  window.OrderSite = {
+    cfg: CFG, state: state, samples: SAMPLES,
+    parseGviz: parseGviz, buildMessage: buildMessage, buildWaLink: buildWaLink,
+    gvizUrl: gvizUrl, waNumber: waNumber, norm: norm
+  };
+})();
+</script>
+</body>
+</html>

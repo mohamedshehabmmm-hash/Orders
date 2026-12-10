@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>حمو ستور | باقات إنترنت</title>
-<meta name="description" content="حمو ستور: باقات إنترنت من اتصالات وفودافون واورنج ووي، اختار باقتك وابعت أوردرك على واتساب.">
+<title>حمو ستور | باقات إنترنت اتصالات وفودافون واورنج ووي</title>
+<meta name="description" content="باقات إنترنت بأسعار الجروبات من اتصالات وفودافون واورنج ووي. اختار الباقة، شوف سعر الجيجا، وابعت أوردرك على واتساب. تفعيل سريع ودعم على واتساب.">
+<meta name="keywords" content="باقات إنترنت, باقات نت, اتصالات, فودافون, اورنج, وي, باقات شهرية, حمو ستور">
+<meta name="robots" content="index,follow">
 
 <!-- معاينة اللينك في واتساب والسوشيال (صورة الكارت الذهبي) -->
 <!-- اللينك تحت بيفترض إن اسم الريبو Orders. لو الاسم مختلف، غيّره أو حط لينك موقعك في siteUrl في config.js -->
@@ -234,8 +236,59 @@ label{display:block;font-size:12.5px;font-weight:700;color:#cfc9bb;margin:12px 0
   opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;text-align:center;
 }
 .toast.on{opacity:1;transform:none}
+
+/* ---------- v3 additions ---------- */
+.pkg-top{flex-wrap:wrap}
+.badge-value{font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(217,178,76,.55);color:var(--gold2);background:rgba(217,178,76,.1)}
+.pkg-actions{display:flex;gap:8px;margin-top:2px}
+.mini{flex:1;min-height:40px;border-radius:11px;border:1px solid #262626;background:#0f0f0f;color:#c9c3b6;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 8px}
+.mini svg{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
+.mini:active{transform:scale(.98)}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--gold2);font:inherit;font-size:12.5px;font-weight:800;padding:6px 0;cursor:pointer}
+.qa{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),var(--card2));padding:0;margin-bottom:10px;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:14px;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";color:var(--gold);font-size:18px;font-weight:900;line-height:1}
+.qa[open] summary::after{content:"−"}
+.qa p{margin:0;padding:0 14px 14px;font-size:12.5px;color:var(--muted);line-height:1.85}
+.vid{position:relative;border-radius:16px;border:1px dashed rgba(217,178,76,.4);background:#0a0a0a;padding:26px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+.vid .ico{width:46px;height:46px;border-radius:50%;background:rgba(217,178,76,.12);border:1px solid rgba(217,178,76,.4);display:grid;place-items:center;margin:0 auto 10px;color:var(--gold2)}
+.vid .ico svg{width:20px;height:20px;fill:currentColor}
+select{width:100%;min-height:48px;border-radius:13px;border:1px solid rgba(217,178,76,.22);background:#0a0a0a;color:var(--text);font-family:inherit;font-size:14px;font-weight:700;padding:0 12px}
+select:focus{outline:none;border-color:var(--gold)}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+.cmp th,.cmp td{padding:9px 8px;border-bottom:1px solid #1c1c1c;text-align:start}
+.cmp th{color:var(--muted);font-weight:700;font-size:11.5px}
+.cmp td b{font-weight:800}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.count{display:flex;gap:8px;margin-top:12px;justify-content:center}
+.count div{flex:1;background:#0d0d0d;border:1px solid rgba(217,178,76,.3);border-radius:12px;padding:8px 4px;text-align:center}
+.count b{display:block;font-size:20px;font-weight:900;color:var(--gold2);line-height:1.2}
+.count span{font-size:10.5px;color:var(--muted);font-weight:700}
+.rev{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),var(--card2));padding:12px;margin-bottom:10px}
+.rev .stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.rev p{margin:6px 0 0;font-size:12.5px;color:#ded9cd;line-height:1.8}
+.rev small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.hist{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),var(--card2));padding:12px;margin-bottom:10px}
+.hist .top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.hist .ref{font-weight:900;color:var(--gold2);font-size:12.5px}
+.hist ul{margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:#ded9cd;line-height:1.9}
+.hist .sum{margin-top:8px;font-size:13px;font-weight:900;color:#fff}
+.hist .acts{display:flex;gap:8px;margin-top:10px}
+.qrbox{text-align:center;padding:10px 0 2px}
+.qrbox img{width:190px;height:190px;border-radius:14px;background:#fff;padding:8px;display:inline-block}
+.qrbox .u{font-size:11px;color:var(--muted);word-break:break-all;margin-top:8px;direction:ltr}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(217,178,76,.3);background:#0b0b0b;color:#cfc9bb;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;cursor:pointer}
+.pill.on{background:var(--grad);color:#120d02;border-color:transparent}
+.result{margin-top:12px}
+.pkg.chosen{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,178,76,.5)}
+
 footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;font-size:11px;color:#7c776d;line-height:1.9;position:relative;z-index:1}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"حمو ستور","description":"باقات إنترنت من اتصالات وفودافون واورنج ووي مع تفعيل على واتساب.","url":"https://mohamedshehabmmm-hash.github.io/Orders/","telephone":"+201109247309","areaServed":"EG","currenciesAccepted":"EGP","paymentAccepted":"الدفع عند التفعيل"}
+</script>
 </head>
 <body>
 
@@ -263,6 +316,12 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       <h1>باقات نت <em>بأحلى سعر</em><br>وتفعيل على طول</h1>
       <p>اختار باقتك من اتصالات أو فودافون أو اورنج أو وي، ضيفها للسلة، وابعت أوردرك على واتساب في ثانية.</p>
       <button class="btn btn-gold" type="button" data-go="packages">اتفرج على الباقات</button>
+      <p class="note-line" id="resp-line" style="margin-top:10px">الرد والتفعيل خلال ١٠ دقايق</p>
+    </div>
+
+    <div class="pkg-actions" style="margin-top:12px">
+      <button class="mini" type="button" data-go="picker">اعرف الباقة المناسبة ليك</button>
+      <button class="mini" type="button" id="renew-btn">أنا عميل قديم وعايز أجدد</button>
     </div>
 
     <div class="sec-title">
@@ -276,6 +335,16 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       <div class="row"><b>تفعيل على طول</b><span class="hint">بعد تأكيد الأوردر</span></div>
       <div class="row"><b>دعم على واتساب</b><span class="hint">طول اليوم</span></div>
       <div class="row"><b>أسعار الجروبات</b><span class="hint">من غير ما تسأل</span></div>
+    </div>
+
+    <div class="sec-title"><h2>تقييمات العملاء</h2></div>
+    <div id="reviews"></div>
+
+    <div class="sec-title"><h2>روابط سريعة</h2></div>
+    <div class="block">
+      <div class="row"><button class="link" type="button" data-go="faq">أسئلة شائعة</button><span class="hint">التفعيل والدفع</span></div>
+      <div class="row"><button class="link" type="button" data-go="warranty">الضمان والاسترجاع</button><span class="hint">حقوقك</span></div>
+      <div class="row"><button class="link" type="button" data-go="compare">قارن بين باقتين</button><span class="hint">جنب بعض</span></div>
     </div>
   </section>
 
@@ -319,6 +388,9 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       <label for="c-phone">رقم الموبايل</label>
       <input id="c-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
       <p class="err" id="c-phone-err">اكتب رقم موبايل صح، مثال: 01012345678</p>
+      <label for="ref-input">كود الإحالة (لو حد دلّك علينا)</label>
+      <input id="ref-input" type="text" placeholder="مثال: كود صاحبك أو اسمه" autocomplete="off" spellcheck="false">
+      <p class="hint" style="margin:6px 0 0">لو حد جابك، اكتب كوده وهنعرف نوصل له.</p>
       <button class="btn btn-wa btn-block" type="button" id="order-btn" style="margin-top:16px">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.4-2.9 10 10 0 0 1-2-3.2c-.2-.6-.2-1.2 0-1.7.2-.4.7-1 .9-1.2.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.1-.3.3-.1.5.5.9 1.1 1.6 1.9 2.1.5.4 1 .6 1.3.7.2.1.4.1.6-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.4.1.2.1.7-.1 1.3Z"/></svg>
         ابعت الأوردر على واتساب
@@ -356,6 +428,25 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     </div>
 
     <div class="block">
+      <h3>طلباتي</h3>
+      <p class="hint">كل أوردر بعته بيتسجل هنا على موبايلك، تقدر تراجعه أو تبعته تاني.</p>
+      <div id="history" style="margin-top:10px"></div>
+    </div>
+
+    <div class="block">
+      <h3>شارك الموقع</h3>
+      <p class="hint">صوّر الكود ده وانشره في الجروبات، أي حد يمسحه يفتح الموقع على طول.</p>
+      <div class="qrbox">
+        <img id="qr-img" alt="كود QR لموقع حمو ستور" width="190" height="190">
+        <div class="u" id="qr-url"></div>
+        <div class="pkg-actions" style="margin-top:10px">
+          <button class="mini" type="button" id="qr-copy">انسخ اللينك</button>
+          <button class="mini" type="button" id="qr-share">ابعت الموقع لصاحبك</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
       <h3>ثبّت التطبيق</h3>
       <p class="hint">من كروم: منيو (⋮) ← «إضافة إلى الشاشة الرئيسية». من سفاري: مشاركة ← «إضافة إلى الشاشة الرئيسية». هيفتح زي التطبيق.</p>
     </div>
@@ -367,6 +458,90 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
         <button class="btn btn-ghost" type="button" id="acc-wa" style="flex:1">كلمنا على واتساب</button>
         <button class="btn btn-ghost" type="button" id="acc-clear" style="flex:1;color:#ff9b9b;border-color:rgba(255,107,107,.35)">امسح بياناتي</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= أسئلة شائعة ================= -->
+  <section class="view" id="view-faq">
+    <button class="back" type="button" data-go="home">→ رجوع للرئيسية</button>
+    <div class="sec-title"><h2>أسئلة شائعة</h2></div>
+
+    <details class="qa" open><summary>التفعيل بياخد وقت قد إيه؟</summary><p>الرد والتفعيل خلال ١٠ دقايق في أوقات العمل. لو بعت الأوردر بالليل، بنفعّله أول ما نفتح.</p></details>
+    <details class="qa"><summary>الدفع إزاي؟</summary><p>الدفع عند التفعيل. مفيش دفع أونلاين ولا فيزا، بتدفع لما الباقة تشتغل.</p></details>
+    <details class="qa"><summary>لو الباقة خلصت وأنا لسه في المدة؟</summary><p>كلمنا على واتساب على طول، وهنشوف معاك البديل المناسب.</p></details>
+    <details class="qa"><summary>إزاي أعرف سعر الجيجا؟</summary><p>الموقع بيحسبها لك تلقائي. الباقة اللي عليها شارة «أوفر سعر للجيجا» هي أرخص سعر للجيجا في القايمة كلها.</p></details>
+    <details class="qa"><summary>الباقة بتتفعل على نفس رقمي؟</summary><p>أيوه، على رقمك الحالي من غير ما تغيّر الشريحة.</p></details>
+    <details class="qa"><summary>لو رقمي على شبكة تانية؟</summary><p>استخدم فلتر الشبكة فوق في قسم الباقات، أو كلمنا على واتساب قبل الأوردر وهنقولك أنسب باقة.</p></details>
+    <details class="qa"><summary>ينفع أرجّع الباقة؟</summary><p>لو المشكلة من عندنا والباقة مفتحتش، بنرجّع المبلغ أو نستبدل الباقة. التفاصيل في صفحة الضمان والاسترجاع.</p></details>
+
+    <div class="sec-title"><h2>فيديو التفعيل</h2></div>
+    <div id="video-slot"></div>
+
+    <div class="pkg-actions" style="margin-top:12px">
+      <button class="mini" type="button" data-go="warranty">الضمان والاسترجاع</button>
+      <button class="mini" type="button" id="faq-wa">كلمنا على واتساب</button>
+    </div>
+  </section>
+
+  <!-- ================= الضمان والاسترجاع ================= -->
+  <section class="view" id="view-warranty">
+    <button class="back" type="button" data-go="home">→ رجوع للرئيسية</button>
+    <div class="sec-title"><h2>الضمان والاسترجاع</h2></div>
+    <div class="block">
+      <h3>ضمان التفعيل</h3>
+      <p class="hint">لو الباقة مشتغلتش بعد التفعيل، كلمنا على واتساب وهنراجعها معاك على طول.</p>
+    </div>
+    <div class="block">
+      <h3>الاسترجاع</h3>
+      <p class="hint">لو المشكلة من عندنا والباقة مفتحتش، بنرجّع المبلغ أو نستبدل الباقة بباقة تانية.</p>
+    </div>
+    <div class="block">
+      <h3>مدة المراجعة</h3>
+      <p class="hint">بنرد على أي شكوى في نفس اليوم، والحل بيوصل معاك على واتساب.</p>
+    </div>
+    <div class="block">
+      <h3>إيه اللي مش داخل في الضمان</h3>
+      <p class="hint">لو الرقم نفسه فيه مشكلة من الشبكة، أو لو الباقة خلصت قبل المدة بسبب الاستخدام.</p>
+    </div>
+    <div class="block">
+      <h3>محتاج تتكلم مع حد؟</h3>
+      <p class="hint">كل حاجة بتتحل على واتساب في نفس اليوم.</p>
+      <button class="btn btn-ghost btn-block" type="button" id="warranty-wa" style="margin-top:12px">كلمنا على واتساب</button>
+    </div>
+  </section>
+
+  <!-- ================= اختار باقتك ================= -->
+  <section class="view" id="view-picker">
+    <button class="back" type="button" data-go="home">→ رجوع للرئيسية</button>
+    <div class="sec-title"><h2>اعرف الباقة المناسبة ليك</h2></div>
+    <div class="block">
+      <h3>١) محتاج كام جيجا في المدة؟</h3>
+      <div class="pill-row" id="pk-gb">
+        <button class="pill" type="button" data-gb="3">أقل من ٥ جيجا</button>
+        <button class="pill" type="button" data-gb="10">من ٥ لـ ١٥</button>
+        <button class="pill" type="button" data-gb="25">من ١٥ لـ ٣٠</button>
+        <button class="pill" type="button" data-gb="50">أكتر من ٣٠</button>
+      </div>
+      <h3 style="margin-top:16px">٢) لمدة قد إيه؟</h3>
+      <div class="pill-row" id="pk-dur">
+        <button class="pill" type="button" data-dur="day">يوم</button>
+        <button class="pill" type="button" data-dur="week">أسبوع</button>
+        <button class="pill" type="button" data-dur="month">شهر أو أكتر</button>
+      </div>
+      <div class="result" id="pk-result"></div>
+    </div>
+  </section>
+
+  <!-- ================= قارن ================= -->
+  <section class="view" id="view-compare">
+    <button class="back" type="button" data-go="home">→ رجوع للرئيسية</button>
+    <div class="sec-title"><h2>قارن بين باقتين</h2></div>
+    <div class="block">
+      <label for="cmp-a">الباقة الأولى</label>
+      <select id="cmp-a"></select>
+      <label for="cmp-b">الباقة التانية</label>
+      <select id="cmp-b"></select>
+      <div id="cmp-out"></div>
     </div>
   </section>
 
@@ -419,7 +594,12 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     sheetName: '',
     discountCode: 'HAMO10',
     discountPercent: 10,
+    discountCodes: { 'HAMO10': 10, 'HAMO-G1': 10, 'HAMO-G2': 10 },
     siteUrl: '',
+    offerEndsAt: '2026-12-31T23:59:00',
+    videoUrl: '',
+    reviews: [],
+    responseLine: 'الرد والتفعيل خلال ١٠ دقايق',
     trustLine: 'تفعيل فوري، دعم على واتساب، والدفع عند التفعيل'
   };
   var CFG = {};
@@ -443,7 +623,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   ];
 
   /* ================== تخزين ================== */
-  var LS_CART = 'hamo_cart_v1', LS_CUST = 'hamo_cust_v1', LS_CODE = 'hamo_code_v1';
+  var LS_CART = 'hamo_cart_v1', LS_CUST = 'hamo_cust_v1', LS_CODE = 'hamo_code_v1',
+      LS_REF = 'hamo_ref_v1', LS_ORDERS = 'hamo_orders_v1';
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -451,9 +632,14 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   var state = {
     packages: [], cart: lsGet(LS_CART, []) || [], filter: 'all',
     code: lsGet(LS_CODE, '') || '', usingSamples: false,
-    customer: lsGet(LS_CUST, {}) || {}
+    customer: lsGet(LS_CUST, {}) || {},
+    ref: lsGet(LS_REF, '') || '',
+    focus: null,
+    orders: lsGet(LS_ORDERS, []) || [],
+    pick: { gb: 0, dur: '' }
   };
   if (!Array.isArray(state.cart)) state.cart = [];
+  if (!Array.isArray(state.orders)) state.orders = [];
 
   /* ================== أدوات ================== */
   function norm(s) {
@@ -495,6 +681,44 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     return n;
   }
   function keyOf(p) { return [p.name, p.gb || '', p.duration || '', p.network || ''].join('|'); }
+  function gbNum(p) {
+    var m = String(p && p.gb || '').match(/[\d.]+/);
+    return m ? parseFloat(m[0]) : 0;
+  }
+  function ppg(p) {
+    var g = gbNum(p), pr = toNum(p.price);
+    return (g > 0 && pr > 0) ? pr / g : null;
+  }
+  function bestValueKeys() {
+    var best = null, ratios = {};
+    state.packages.forEach(function (p) {
+      if (p.soldOut) return;
+      var v = ppg(p);
+      if (v === null) return;
+      ratios[Math.round(v * 1000)] = 1;
+      if (best === null || v < best) best = v;
+    });
+    var out = {};
+    if (best === null || Object.keys(ratios).length < 2) return out;
+    state.packages.forEach(function (p) {
+      if (p.soldOut) return;
+      var v = ppg(p);
+      if (v !== null && Math.abs(v - best) < 1e-9) out[keyOf(p)] = true;
+    });
+    return out;
+  }
+  function siteBase() {
+    if (CFG.siteUrl) return String(CFG.siteUrl).replace(/\/+$/, '') + '/';
+    if (/^https?:/.test(location.protocol)) return location.origin + location.pathname.replace(/[^/]*$/, '');
+    return 'https://mohamedshehabmmm-hash.github.io/Orders/';
+  }
+  function waOpen(text) {
+    var num = waNumber(CFG.whatsappNumber);
+    if (!num) { toast('رقم الواتساب مش متظبط'); return; }
+    var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+    var w = window.open(url, '_blank');
+    if (!w) window.location.href = url;
+  }
   function waNumber(raw) {
     var d = String(raw || '').replace(/[^0-9]/g, '');
     if (!d) return '';
@@ -609,8 +833,10 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   function setPackages(pkgs, isSample) {
     state.packages = pkgs; state.usingSamples = !!isSample;
     renderChips(); renderHome(); renderCatalog(); renderOffers();
+    try { initCompare(); } catch (e) {}
     var c = document.getElementById('pkg-count');
     if (c) c.textContent = pkgs.length + ' باقة';
+    if (state.focus !== null && state.focus !== undefined && pkgs[state.focus]) focusPackage(state.focus);
   }
 
   function networks() {
@@ -642,10 +868,14 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
   function cardEl(p) {
     var card = el('article', 'pkg' + (p.featured && !p.soldOut ? ' feat' : '') + (p.soldOut ? ' out' : ''));
+    card.dataset.key = keyOf(p);
     var top = el('div', 'pkg-top');
     if (p.network) top.appendChild(el('span', 'net', p.network));
     if (p.soldOut) top.appendChild(el('span', 'badge-out', 'خلص'));
-    else if (p.featured) top.appendChild(el('span', 'badge-best', 'الأكثر مبيعًا'));
+    else {
+      if (p.featured) top.appendChild(el('span', 'badge-best', 'الأكثر مبيعًا'));
+      if (bestValueKeys()[keyOf(p)]) top.appendChild(el('span', 'badge-value', 'أوفر سعر للجيجا'));
+    }
     card.appendChild(top);
 
     var gb = splitGb(p.gb);
@@ -674,7 +904,65 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     else add.addEventListener('click', function () { addToCart(p); });
     bottom.appendChild(add);
     card.appendChild(bottom);
+
+    var actions = el('div', 'pkg-actions');
+    var ask = el('button', 'mini', 'اسأل عن الباقة');
+    ask.type = 'button';
+    ask.addEventListener('click', function () { askPackage(p); });
+    var share = el('button', 'mini', 'ابعت لصاحبك');
+    share.type = 'button';
+    share.addEventListener('click', function () { sharePackage(p); });
+    actions.appendChild(ask);
+    actions.appendChild(share);
+    card.appendChild(actions);
     return card;
+  }
+
+  function askText(p) {
+    var bits = [];
+    if (gbText(p.gb)) bits.push(gbText(p.gb));
+    if (p.duration) bits.push(p.duration);
+    if (p.network) bits.push(p.network);
+    var lines = ['السلام عليكم 👋', 'عايز أسأل عن باقة: ' + p.name];
+    if (bits.length) lines.push(bits.join('، '));
+    var n = toNum(p.price);
+    if (n > 0) lines.push('السعر: ' + money(n));
+    lines.push('');
+    lines.push('سؤالي: ');
+    return lines.join('\n');
+  }
+  function askPackage(p) { waOpen(askText(p)); }
+
+  function pkgIndex(p) {
+    for (var i = 0; i < state.packages.length; i++) {
+      if (keyOf(state.packages[i]) === keyOf(p)) return i;
+    }
+    return -1;
+  }
+  function shareText(p) {
+    var bits = [];
+    if (gbText(p.gb)) bits.push(gbText(p.gb));
+    if (p.duration) bits.push(p.duration);
+    if (p.network) bits.push(p.network);
+    var n = toNum(p.price);
+    return 'باقة ' + p.name + (bits.length ? ' (' + bits.join('، ') + ')' : '') +
+      (n > 0 ? ' بسعر ' + money(n) : '') + ' من ' + CFG.storeName;
+  }
+  function sharePackage(p) {
+    var i = pkgIndex(p);
+    var url = siteBase() + (i >= 0 ? '#packages;p=' + i : '#packages');
+    var text = shareText(p);
+    if (navigator.share) {
+      navigator.share({ title: CFG.storeName, text: text, url: url }).catch(function () {});
+      return;
+    }
+    var full = text + '\n' + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(function () { toast('اتنسخ اللينك ✓'); },
+        function () { toast('مش قادر أنسخ، جرّب تاني'); });
+    } else {
+      toast('اللينك: ' + url);
+    }
   }
 
   function renderCatalog() {
@@ -734,8 +1022,20 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   }
   function cartCount() { return state.cart.reduce(function (a, b) { return a + b.qty; }, 0); }
   function subtotal() { return state.cart.reduce(function (a, b) { return a + (b.price || 0) * b.qty; }, 0); }
+  function codesMap() {
+    var map = {};
+    var base = CFG.discountCodes;
+    if (base && typeof base === 'object') {
+      Object.keys(base).forEach(function (k) { map[norm(k)] = Number(base[k]) || 0; });
+    }
+    if (CFG.discountCode) map[norm(CFG.discountCode)] = Number(CFG.discountPercent) || 0;
+    return map;
+  }
   function discPercent() {
-    return (state.code && norm(state.code) === norm(CFG.discountCode)) ? (Number(CFG.discountPercent) || 0) : 0;
+    if (!state.code) return 0;
+    var map = codesMap();
+    var k = norm(state.code);
+    return map[k] !== undefined ? map[k] : 0;
   }
   function discAmount() {
     var p = discPercent();
@@ -810,7 +1110,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     var dRow = document.getElementById('sum-disc-row');
     if (p) {
       dRow.hidden = false;
-      document.getElementById('sum-disc-code').textContent = '(' + CFG.discountCode + ' ' + p + '%)';
+      document.getElementById('sum-disc-code').textContent = '(' + (state.code || CFG.discountCode) + ' ' + p + '%)';
       document.getElementById('sum-disc').textContent = money(discAmount());
       var okn = document.getElementById('code-ok');
       okn.hidden = false; okn.textContent = 'الكود شغال: خصم ' + p + '%';
@@ -829,7 +1129,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   }
 
   /* ================== الأوردر ================== */
-  function orderMessage(name, phone) {
+  function orderMessage(name, phone, ref) {
     var lines = ['السلام عليكم 👋', 'أوردر جديد من ' + CFG.storeName + ':'];
     state.cart.forEach(function (it, i) {
       var bits = [];
@@ -850,13 +1150,19 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     }
     lines.push('المطلوب: ' + money(grandTotal()));
     lines.push('');
+    if (ref) lines.push('رقم الأوردر: ' + ref);
+    if (state.ref) lines.push('كود الإحالة: ' + state.ref);
     lines.push('الاسم: ' + name);
     lines.push('رقم الموبايل: ' + phone);
     return lines.join('\n');
   }
 
-  function buildWaLink(name, phone) {
-    return 'https://wa.me/' + waNumber(CFG.whatsappNumber) + '?text=' + encodeURIComponent(orderMessage(name, phone));
+  function buildWaLink(name, phone, ref) {
+    return 'https://wa.me/' + waNumber(CFG.whatsappNumber) + '?text=' + encodeURIComponent(orderMessage(name, phone, ref));
+  }
+  function newRef() {
+    var t = Date.now().toString(36).toUpperCase().slice(-5);
+    return 'HS-' + t;
   }
 
   function placeOrder() {
@@ -877,9 +1183,80 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     state.customer = { name: name, phone: phone };
     lsSet(LS_CUST, state.customer);
 
-    var url = buildWaLink(name, phone);
+    var ref = newRef();
+    var url = buildWaLink(name, phone, ref);
+    saveOrder(ref, name);
     var w = window.open(url, '_blank');
     if (!w) window.location.href = url;
+  }
+
+  function saveOrder(ref, name) {
+    var entry = {
+      ref: ref, at: Date.now(), name: name,
+      total: grandTotal(), subtotal: subtotal(),
+      code: state.code || '',
+      items: state.cart.map(function (it) {
+        return { name: it.name, qty: it.qty, price: it.price, gb: it.gb, duration: it.duration, network: it.network, key: it.key };
+      })
+    };
+    state.orders.unshift(entry);
+    if (state.orders.length > 20) state.orders = state.orders.slice(0, 20);
+    lsSet(LS_ORDERS, state.orders);
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var box = document.getElementById('history');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!state.orders.length) {
+      box.appendChild(el('p', 'hint', 'لسه مبعتش أوردر من الجهاز ده.'));
+      return;
+    }
+    state.orders.forEach(function (o) {
+      var card = el('div', 'hist');
+      var top = el('div', 'top');
+      top.appendChild(el('span', 'ref', o.ref));
+      var d = new Date(o.at);
+      var when = '';
+      try { when = d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+      catch (e) { when = d.toLocaleDateString(); }
+      top.appendChild(el('span', null, when));
+      card.appendChild(top);
+
+      var ul = el('ul');
+      (o.items || []).forEach(function (it) {
+        var bits = [];
+        if (gbText(it.gb)) bits.push(gbText(it.gb));
+        if (it.duration) bits.push(it.duration);
+        if (it.network) bits.push(it.network);
+        ul.appendChild(el('li', null, it.name + (bits.length ? ' • ' + bits.join('، ') : '') + ' × ' + it.qty));
+      });
+      card.appendChild(ul);
+      card.appendChild(el('div', 'sum', 'المطلوب: ' + money(o.total)));
+
+      var acts = el('div', 'acts');
+      var again = el('button', 'mini', 'اطلب تاني');
+      again.type = 'button';
+      again.addEventListener('click', function () {
+        (o.items || []).forEach(function (it) {
+          var found = findItem(it.key);
+          if (found) found.qty += it.qty;
+          else state.cart.push({ key: it.key, name: it.name, gb: it.gb || '', duration: it.duration || '', network: it.network || '', price: it.price || 0, qty: it.qty });
+        });
+        saveCart(); renderCart(); showView('cart');
+        toast('اتضافت للسلة تاني ✓');
+      });
+      var ask = el('button', 'mini', 'استفسر');
+      ask.type = 'button';
+      ask.addEventListener('click', function () {
+        waOpen('السلام عليكم 👋\nعايز أستفسر عن أوردر رقم ' + o.ref + '\nالاسم: ' + (o.name || ''));
+      });
+      acts.appendChild(again);
+      acts.appendChild(ask);
+      card.appendChild(acts);
+      box.appendChild(card);
+    });
   }
 
   /* ================== أدوات واجهة ================== */
@@ -897,7 +1274,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   }
 
   /* ================== التنقل ================== */
-  var VIEWS = ['home', 'packages', 'cart', 'offers', 'account'];
+  var VIEWS = ['home', 'packages', 'cart', 'offers', 'account', 'faq', 'warranty', 'picker', 'compare'];
   function showView(id) {
     if (VIEWS.indexOf(id) === -1) id = 'home';
     VIEWS.forEach(function (v) {
@@ -920,8 +1297,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     var inp = document.getElementById('code-input');
     var v = String(inp.value || '').trim();
     if (!v) { err('code-err', false); return; }
-    if (norm(v) === norm(CFG.discountCode)) {
-      state.code = CFG.discountCode;
+    if (codesMap()[norm(v)] !== undefined) {
+      state.code = String(v).toUpperCase();
       lsSet(LS_CODE, state.code);
       err('code-err', false);
       renderCart();
@@ -966,6 +1343,256 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     });
   }
 
+  /* ================== باقة مرسلة من صاحبك ================== */
+  function focusPackage(i) {
+    if (!(i >= 0) || !state.packages[i]) { state.focus = i; return; }
+    state.focus = null;
+    var key = keyOf(state.packages[i]);
+    setTimeout(function () {
+      var card = document.querySelector('#pkg-grid .pkg[data-key="' + key.replace(/"/g, '') + '"]');
+      if (!card) return;
+      card.classList.add('chosen');
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      toast('دي الباقة اللي اتبعتتلك');
+      setTimeout(function () { card.classList.remove('chosen'); }, 5000);
+    }, 350);
+  }
+
+  /* ================== تقييمات ================== */
+  function renderReviews() {
+    var box = document.getElementById('reviews');
+    if (!box) return;
+    box.innerHTML = '';
+    var list = Array.isArray(CFG.reviews) ? CFG.reviews : [];
+    if (!list.length) {
+      var empty = el('div', 'block');
+      empty.appendChild(el('p', 'hint', 'لسه مفيش تقييمات مكتوبة هنا. لو اتعاملت معانا قبل كده، ابعتلنا رأيك على واتساب وهننشره هنا.'));
+      var b = el('button', 'btn btn-ghost btn-block', 'ابعت رأيك على واتساب');
+      b.type = 'button';
+      b.style.marginTop = '10px';
+      b.addEventListener('click', function () {
+        waOpen('السلام عليكم\nعايز أبعت رأيي عن ' + CFG.storeName + ':\n');
+      });
+      empty.appendChild(b);
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (r) {
+      var card = el('div', 'rev');
+      var stars = Math.max(1, Math.min(5, Number(r.stars) || 5));
+      card.appendChild(el('div', 'stars', '★★★★★'.slice(0, stars) + '☆☆☆☆☆'.slice(0, 5 - stars)));
+      card.appendChild(el('p', null, String(r.text || '')));
+      if (r.name) card.appendChild(el('small', null, String(r.name)));
+      box.appendChild(card);
+    });
+  }
+
+  /* ================== QR ================== */
+  function initQR() {
+    var img = document.getElementById('qr-img');
+    var u = document.getElementById('qr-url');
+    var base = siteBase();
+    if (u) u.textContent = base;
+    if (img) {
+      img.onerror = function () {
+        img.style.display = 'none';
+        if (u) u.textContent = 'الكود مش ظاهر دلوقتي، انسخ اللينك: ' + base;
+      };
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=10&data=' + encodeURIComponent(base);
+    }
+    var copy = document.getElementById('qr-copy');
+    if (copy) copy.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(base).then(function () { toast('اتنسخ ✓'); }, function () { toast(base); });
+      } else { toast(base); }
+    });
+    var share = document.getElementById('qr-share');
+    if (share) share.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: CFG.storeName, text: 'باقات نت من ' + CFG.storeName, url: base }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(base).then(function () { toast('اتنسخ ✓'); });
+      } else { toast(base); }
+    });
+  }
+
+  /* ================== مقارنة ================== */
+  function initCompare() {
+    var a = document.getElementById('cmp-a'), b = document.getElementById('cmp-b');
+    if (!a || !b) return;
+    var opts = state.packages.map(function (p, i) {
+      return { i: i, label: p.name + (p.network ? ' • ' + p.network : '') + (gbNum(p) ? ' ' + gbNum(p) + ' جيجا' : '') };
+    });
+    [a, b].forEach(function (sel) {
+      var keep = sel.value;
+      sel.innerHTML = '';
+      opts.forEach(function (o) {
+        var op = document.createElement('option');
+        op.value = String(o.i);
+        op.textContent = o.label;
+        sel.appendChild(op);
+      });
+      if (keep && opts[parseInt(keep, 10)]) sel.value = keep;
+    });
+    if (opts.length > 1 && b.value === '0') b.value = '1';
+
+    function draw() {
+      var out = document.getElementById('cmp-out');
+      if (!out) return;
+      var pa = state.packages[parseInt(a.value, 10)];
+      var pb = state.packages[parseInt(b.value, 10)];
+      out.innerHTML = '';
+      if (!pa || !pb) return;
+      var rows = [
+        ['السعر', money(toNum(pa.price)), money(toNum(pb.price))],
+        ['الجيجا', gbText(pa.gb) || '-', gbText(pb.gb) || '-'],
+        ['المدة', pa.duration || '-', pb.duration || '-'],
+        ['الشبكة', pa.network || '-', pb.network || '-'],
+        ['سعر الجيجا', ppg(pa) ? money(Math.round(ppg(pa) * 100) / 100) : '-', ppg(pb) ? money(Math.round(ppg(pb) * 100) / 100) : '-'],
+        ['الحالة', pa.soldOut ? 'خلص' : 'متاح', pb.soldOut ? 'خلص' : 'متاح']
+      ];
+      var t = el('table', 'cmp');
+      var head = document.createElement('tr');
+      head.appendChild(el('th', null, ''));
+      head.appendChild(el('th', null, 'الباقة الأولى'));
+      head.appendChild(el('th', null, 'الباقة التانية'));
+      t.appendChild(head);
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        tr.appendChild(el('th', null, r[0]));
+        tr.appendChild(el('td', null, r[1]));
+        tr.appendChild(el('td', null, r[2]));
+        t.appendChild(tr);
+      });
+      out.appendChild(t);
+    }
+    if (!a._bound) {
+      a._bound = 1;
+      a.addEventListener('change', draw);
+      b.addEventListener('change', draw);
+    }
+    draw();
+  }
+
+  /* ================== اختار باقتك ================== */
+  function durKind(txt) {
+    var t = norm(txt);
+    if (!t) return '';
+    if (t.indexOf('يوم') !== -1) return 'day';
+    if (t.indexOf('اسبوع') !== -1) return 'week';
+    if (t.indexOf('شهر') !== -1 || t.indexOf('30') !== -1) return 'month';
+    return '';
+  }
+  function initPicker() {
+    var gbBox = document.getElementById('pk-gb');
+    var durBox = document.getElementById('pk-dur');
+    if (!gbBox || !durBox) return;
+    function mark(box, sel) {
+      Array.prototype.forEach.call(box.querySelectorAll('.pill'), function (b) {
+        b.classList.toggle('on', b === sel);
+      });
+    }
+    Array.prototype.forEach.call(gbBox.querySelectorAll('.pill'), function (b) {
+      b.addEventListener('click', function () {
+        state.pick.gb = parseFloat(b.getAttribute('data-gb')) || 0;
+        mark(gbBox, b);
+        pickResult();
+      });
+    });
+    Array.prototype.forEach.call(durBox.querySelectorAll('.pill'), function (b) {
+      b.addEventListener('click', function () {
+        state.pick.dur = b.getAttribute('data-dur');
+        mark(durBox, b);
+        pickResult();
+      });
+    });
+  }
+  function pickResult() {
+    var out = document.getElementById('pk-result');
+    if (!out) return;
+    var gb = state.pick.gb, dur = state.pick.dur;
+    if (!gb || !dur) { out.innerHTML = ''; return; }
+    var list = state.packages.filter(function (p) { return !p.soldOut; });
+    var byDur = list.filter(function (p) {
+      var k = durKind(p.duration);
+      if (dur === 'month') return k === 'month' || k === '';
+      return k === dur;
+    });
+    var pool = byDur.length ? byDur : list;
+    var enough = pool.filter(function (p) { return gbNum(p) >= gb; });
+    var pick = enough.length ? enough.slice() : pool.slice().sort(function (a, b) { return gbNum(b) - gbNum(a); }).slice(0, 1);
+    pick.sort(function (a, b) {
+      var x = ppg(a), y = ppg(b);
+      return (x === null ? 1e9 : x) - (y === null ? 1e9 : y);
+    });
+    out.innerHTML = '';
+    if (!pick.length) { out.appendChild(el('p', 'hint', 'مفيش باقة مناسبة دلوقتي، كلمنا على واتساب.')); return; }
+    out.appendChild(el('p', 'hint', 'أقرب اختيار ليك:'));
+    pick.slice(0, 2).forEach(function (p) { out.appendChild(cardEl(p)); });
+  }
+
+  /* ================== عدّاد العرض ================== */
+  function initCountdown() {
+    var hero = document.querySelector('#view-offers .hero');
+    if (!hero || document.getElementById('cd-wrap')) return;
+    var wrap = el('div');
+    wrap.id = 'cd-wrap';
+    hero.appendChild(wrap);
+    var end = CFG.offerEndsAt ? new Date(CFG.offerEndsAt).getTime() : 0;
+    if (!end || isNaN(end)) { wrap.hidden = true; return; }
+    function tick() {
+      var left = end - Date.now();
+      if (left <= 0) {
+        wrap.innerHTML = '';
+        wrap.appendChild(el('p', 'note-line', 'العرض ده خلص، بس لسه فيه عروض تانية تحت.'));
+        clearInterval(wrap._t);
+        return;
+      }
+      var d = Math.floor(left / 86400000),
+          h = Math.floor((left % 86400000) / 3600000),
+          m = Math.floor((left % 3600000) / 60000),
+          sec = Math.floor((left % 60000) / 1000);
+      var box = el('div', 'count');
+      [[d, 'يوم'], [h, 'ساعة'], [m, 'دقيقة'], [sec, 'ثانية']].forEach(function (p) {
+        var c = el('div');
+        c.appendChild(el('b', null, String(p[0])));
+        c.appendChild(el('span', null, p[1]));
+        box.appendChild(c);
+      });
+      wrap.innerHTML = '';
+      wrap.appendChild(el('p', 'hint', 'العرض بينتهي بعد'));
+      wrap.appendChild(box);
+    }
+    tick();
+    wrap._t = setInterval(tick, 1000);
+  }
+
+  /* ================== فيديو التفعيل ================== */
+  function initVideo() {
+    var slot = document.getElementById('video-slot');
+    if (!slot) return;
+    slot.innerHTML = '';
+    if (CFG.videoUrl) {
+      var box = el('div', 'block');
+      var v = document.createElement('video');
+      v.src = CFG.videoUrl;
+      v.controls = true;
+      v.setAttribute('playsinline', '');
+      v.style.width = '100%';
+      v.style.borderRadius = '14px';
+      box.appendChild(v);
+      slot.appendChild(box);
+      return;
+    }
+    var ph = el('div', 'vid');
+    var ico = el('div', 'ico');
+    ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    ph.appendChild(ico);
+    ph.appendChild(el('div', null, 'فيديو التفعيل جاي قريب'));
+    ph.appendChild(el('div', null, 'هنا هيبقى فيديو قصير بيشرح خطوات التفعيل خطوة بخطوة.'));
+    slot.appendChild(ph);
+  }
+
   /* ================== التشغيل ================== */
   function bind() {
     var btns = document.querySelectorAll('#nav button');
@@ -997,6 +1624,24 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       fab.style.display = 'none';
     }
 
+    var renew = document.getElementById('renew-btn');
+    if (renew) renew.addEventListener('click', function () {
+      waOpen('السلام عليكم\nأنا عميل قديم عند ' + CFG.storeName + ' وعايز أجدد باقتي.');
+    });
+    ['faq-wa', 'warranty-wa'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function () {
+        waOpen('السلام عليكم\nعندي سؤال عن باقات ' + CFG.storeName + ':\n');
+      });
+    });
+    var refIn = document.getElementById('ref-input');
+    if (refIn) {
+      refIn.value = state.ref || '';
+      refIn.addEventListener('input', function () {
+        state.ref = refIn.value.trim();
+        lsSet(LS_REF, state.ref);
+      });
+    }
     document.getElementById('order-btn').addEventListener('click', placeOrder);
     document.getElementById('code-apply').addEventListener('click', applyCode);
     document.getElementById('code-input').addEventListener('keydown', function (ev) {
@@ -1013,8 +1658,10 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       });
     });
 
-    var hash = String(location.hash || '').replace('#', '');
-    showView(VIEWS.indexOf(hash) !== -1 ? hash : 'home');
+    var hp = String(location.hash || '').replace('#', '').split(';');
+    var hv = VIEWS.indexOf(hp[0]) !== -1 ? hp[0] : 'home';
+    showView(hv);
+    if (hp[1] && hp[1].indexOf('p=') === 0) state.focus = parseInt(hp[1].slice(2), 10);
   }
 
   function init() {
@@ -1047,7 +1694,13 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     bind();
     initAccount();
+    initPicker();
     renderCart();
+    renderHistory();
+    renderReviews();
+    initQR();
+    initVideo();
+    initCountdown();
     loadSheet();
 
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

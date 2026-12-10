@@ -385,11 +385,13 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       <div class="row" id="sum-disc-row" hidden><span>الخصم <span id="sum-disc-code"></span></span><b class="gold" id="sum-disc">0 ج.م</b></div>
       <div class="row total"><span>المطلوب</span><b id="sum-total">0 ج.م</b></div>
       <div class="code-row">
-        <input id="code-input" type="text" placeholder="كود الخصم" autocomplete="off" spellcheck="false" aria-label="كود الخصم">
+        <input id="code-input" type="text" placeholder="معاك كود خصم؟ اكتبه هنا" autocomplete="off" spellcheck="false" aria-label="كود الخصم">
         <button class="btn btn-ghost" type="button" id="code-apply" style="min-height:50px;padding:0 16px">تطبيق</button>
       </div>
+      <p class="hint" id="code-hint">الكود اختياري، ومش لازم عشان تبعت الأوردر.</p>
       <p class="err" id="code-err">الكود مش صح.</p>
       <p class="note-line" id="code-ok" hidden></p>
+      <button class="link" type="button" id="code-clear" style="display:none;margin:0 0 8px">شيل الكود</button>
     </div>
 
     <div class="block" id="cart-form" hidden>
@@ -415,8 +417,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   <!-- ================= عروض ================= -->
   <section class="view" id="view-offers">
     <div class="hero">
-      <h1>كود خصم <em id="offer-code">HAMO10</em></h1>
-      <p>اكتب الكود في السلة قبل ما تبعت الأوردر وهتاخد <b id="offer-pct">10%</b> خصم على إجمالي طلبك.</p>
+      <h1>عروض <em>على باقات النت</em></h1>
+      <p>الباقات اللي عليها شارة «مميزة» في الشيت بتظهر هنا. ولو معاك كود خصم من المتجر، اكتبه في السلة قبل ما تبعت الأوردر.</p>
       <button class="btn btn-gold" type="button" data-go="packages">اختار باقتك</button>
     </div>
     <div class="sec-title"><h2>أقوى العروض</h2></div>
@@ -454,7 +456,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     <div class="block">
       <h3>كود الخصم</h3>
-      <p class="hint">كودك الحالي: <b class="gold" id="acc-code">HAMO10</b>، خصم <span id="acc-pct">10%</span> على إجمالي السلة.</p>
+      <p class="hint">الكود بيجي من المتجر. لو معاك كود خصم، اكتبه في السلة قبل ما تبعت الأوردر وهيتحسب لوحده على إجمالي السلة.</p>
     </div>
 
     <div class="block">
@@ -641,11 +643,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     sheetName: 'الباقات',
     reviewsSheetName: 'الآراء',
     videoSheetName: 'الفيديو',
-    discountCode: 'HAMO10',
-    discountPercent: 10,
-    discountCodes: { 'HAMO10': 10, 'HAMO-G1': 10, 'HAMO-G2': 10 },
+    couponsSheetName: 'الكوبونات',
     siteUrl: '',
-    offerEndsAt: '2026-12-31T23:59:00',
     videoUrl: '',
     reviews: [],
     responseLine: 'الرد والتفعيل خلال ١٠ دقايق',
@@ -681,6 +680,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   var state = {
     packages: [], cart: lsGet(LS_CART, []) || [], filter: 'all',
     code: lsGet(LS_CODE, '') || '', usingSamples: false,
+    coupons: [], couponsLoaded: false,
     customer: lsGet(LS_CUST, {}) || {},
     ref: lsGet(LS_REF, '') || '',
     focus: null,
@@ -941,6 +941,24 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     });
     if (list.length) { CFG.reviews = list; renderReviews(); }
   }
+  function applyCoupons(table) {
+    var rows = tabRows(table), list = [];
+    rows.forEach(function (r) {
+      var code = pick(r, 'كود الخصم', 'الكود', 'كود', 'كوبون', 'coupon', 'code');
+      if (!code) return;
+      list.push({
+        code: code,
+        norm: norm(code),
+        pct: toNum(pick(r, 'نسبة الخصم', 'الخصم', 'نسبة')),
+        min: toNum(pick(r, 'حد أدنى للطلب', 'أقل مبلغ', 'الحد الأدنى', 'حد أدنى')),
+        exp: couponExpiry(pick(r, 'تاريخ الانتهاء', 'ينتهي', 'تاريخ')),
+        active: !couponOff(pick(r, 'مفعّل', 'مفعل', 'شغال', 'الحالة'))
+      });
+    });
+    state.coupons = list;
+    state.couponsLoaded = true;
+    try { renderCart(); } catch (e) {}
+  }
   function videoEmbed(url) {
     url = String(url || '').trim();
     if (!url) return '';
@@ -961,7 +979,10 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (!CFG.sheetUrl) return;
     gvizFetch(CFG.reviewsSheetName || 'الآراء', function (table) {
       applyReviews(table);
-      gvizFetch(CFG.videoSheetName || 'الفيديو', function (t2) { applyVideo(t2); });
+      gvizFetch(CFG.videoSheetName || 'الفيديو', function (t2) {
+        applyVideo(t2);
+        gvizFetch(CFG.couponsSheetName || 'الكوبونات', function (t3) { applyCoupons(t3); });
+      });
     });
   }
 
@@ -1164,20 +1185,53 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   }
   function cartCount() { return state.cart.reduce(function (a, b) { return a + b.qty; }, 0); }
   function subtotal() { return state.cart.reduce(function (a, b) { return a + (b.price || 0) * b.qty; }, 0); }
-  function codesMap() {
-    var map = {};
-    var base = CFG.discountCodes;
-    if (base && typeof base === 'object') {
-      Object.keys(base).forEach(function (k) { map[norm(k)] = Number(base[k]) || 0; });
-    }
-    if (CFG.discountCode) map[norm(CFG.discountCode)] = Number(CFG.discountPercent) || 0;
-    return map;
+  /* ================== الكوبونات (من الشيت) ================== */
+  var OFF_WORDS = ['لا', 'مش', 'متوقف', 'ايقاف', 'مقفول', 'off', 'false', '0', 'no', 'stop', 'closed', 'expired'];
+  function couponOff(v) {
+    var k = norm(v);
+    if (!k) return false;
+    for (var i = 0; i < OFF_WORDS.length; i++) { if (norm(OFF_WORDS[i]) === k) return true; }
+    return false;
+  }
+  function couponExpiry(txt) {
+    var t = String(txt || '').trim();
+    if (!t) return 0;
+    var m, y = 0, mo = 0, d = 0;
+    m = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/))) { d = +m[1]; mo = +m[2]; y = +m[3]; if (mo > 12 && d <= 12) { var sw = d; d = mo; mo = sw; } }
+    if (!y || !mo || !d || mo > 12 || d > 31) return -1;
+    return new Date(y, mo - 1, d, 23, 59, 59).getTime();
+  }
+  function couponByCode(code) {
+    var k = norm(code);
+    if (!k) return null;
+    for (var i = 0; i < state.coupons.length; i++) { if (state.coupons[i].norm === k) return state.coupons[i]; }
+    return null;
+  }
+  function couponState() {
+    if (!state.code) return { status: 'none' };
+    if (!state.couponsLoaded) return { status: 'wait' };
+    var c = couponByCode(state.code);
+    if (!c) return { status: 'unknown' };
+    if (!c.active) return { status: 'off' };
+    if (c.exp < 0) return { status: 'baddate' };
+    if (c.exp && Date.now() > c.exp) return { status: 'expired' };
+    if (c.min > 0 && subtotal() < c.min) return { status: 'min', c: c };
+    if (!(c.pct > 0)) return { status: 'unknown' };
+    return { status: 'ok', c: c, pct: c.pct };
+  }
+  function couponMsg(st) {
+    if (st.status === 'wait') return 'ثانية واحدة، لسه بتأكد من الكود.';
+    if (st.status === 'off') return 'الكود ده متوقف دلوقتي.';
+    if (st.status === 'expired') return 'الكود ده انتهت مدته.';
+    if (st.status === 'baddate') return 'الكود مش متسجل صح، كلم المتجر.';
+    if (st.status === 'min') return 'الكود شغال من أول ' + money(st.c.min) + '.';
+    return 'الكود مش صح، اتأكد منه.';
   }
   function discPercent() {
-    if (!state.code) return 0;
-    var map = codesMap();
-    var k = norm(state.code);
-    return map[k] !== undefined ? map[k] : 0;
+    var st = couponState();
+    return st.status === 'ok' ? st.pct : 0;
   }
   function discAmount() {
     var p = discPercent();
@@ -1248,17 +1302,28 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     summary.hidden = false; form.hidden = false;
     document.getElementById('sum-sub').textContent = money(subtotal());
-    var p = discPercent();
+    var st = couponState();
+    var p = st.status === 'ok' ? st.pct : 0;
     var dRow = document.getElementById('sum-disc-row');
+    var okn = document.getElementById('code-ok');
+    var clr = document.getElementById('code-clear');
     if (p) {
       dRow.hidden = false;
-      document.getElementById('sum-disc-code').textContent = '(' + (state.code || CFG.discountCode) + ' ' + p + '%)';
+      document.getElementById('sum-disc-code').textContent = '(كود ' + state.code + ')';
       document.getElementById('sum-disc').textContent = money(discAmount());
-      var okn = document.getElementById('code-ok');
       okn.hidden = false; okn.textContent = 'الكود شغال: خصم ' + p + '%';
+      if (clr) clr.style.display = '';
     } else {
       dRow.hidden = true;
-      document.getElementById('code-ok').hidden = true;
+      okn.hidden = true;
+      if (clr) clr.style.display = 'none';
+      if (st.status !== 'none' && st.status !== 'ok') {
+        var ce = document.getElementById('code-err');
+        if (ce) ce.textContent = couponMsg(st);
+        err('code-err', true);
+      } else {
+        err('code-err', false);
+      }
     }
     document.getElementById('sum-total').textContent = money(grandTotal());
 
@@ -1289,7 +1354,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     lines.push('الإجمالي: ' + money(subtotal()));
     var p = discPercent();
     if (p) {
-      lines.push('كود الخصم: ' + CFG.discountCode + ' (خصم ' + p + '%)');
+      lines.push('كود الخصم: ' + state.code + ' (خصم ' + p + '%)');
       lines.push('الخصم: ' + money(discAmount()));
     }
     lines.push('المطلوب: ' + money(grandTotal()));
@@ -1445,20 +1510,36 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   /* ================== كود الخصم ================== */
   function applyCode() {
     var inp = document.getElementById('code-input');
-    var v = String(inp.value || '').trim();
-    if (!v) { err('code-err', false); return; }
-    if (codesMap()[norm(v)] !== undefined) {
-      state.code = String(v).toUpperCase();
-      lsSet(LS_CODE, state.code);
-      err('code-err', false);
+    var v = String((inp && inp.value) || '').trim();
+    var ce = document.getElementById('code-err');
+    if (!v) {
+      state.code = ''; lsDel(LS_CODE);
       renderCart();
-      toast('اتطبق الخصم ' + (Number(CFG.discountPercent) || 0) + '%');
-    } else {
-      state.code = '';
-      lsDel(LS_CODE);
+      if (ce) ce.textContent = 'اكتب الكود الأول.';
       err('code-err', true);
-      renderCart();
+      return;
     }
+    state.code = v.toUpperCase();
+    var st = couponState();
+    if (st.status === 'ok') {
+      lsSet(LS_CODE, state.code);
+      renderCart();
+      err('code-err', false);
+      toast('الكود اشتغل: خصم ' + st.pct + '%');
+    } else {
+      if (st.status !== 'wait') { state.code = ''; lsDel(LS_CODE); }
+      renderCart();
+      if (ce) ce.textContent = couponMsg(st);
+      err('code-err', true);
+    }
+  }
+  function clearCode() {
+    state.code = ''; lsDel(LS_CODE);
+    var ci = document.getElementById('code-input');
+    if (ci) ci.value = '';
+    err('code-err', false);
+    renderCart();
+    toast('الكود اتشال');
   }
 
   /* ================== دخول بجوجل (فايربيز) ================== */
@@ -1884,42 +1965,6 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     pick.slice(0, 2).forEach(function (p) { out.appendChild(cardEl(p)); });
   }
 
-  /* ================== عدّاد العرض ================== */
-  function initCountdown() {
-    var hero = document.querySelector('#view-offers .hero');
-    if (!hero || document.getElementById('cd-wrap')) return;
-    var wrap = el('div');
-    wrap.id = 'cd-wrap';
-    hero.appendChild(wrap);
-    var end = CFG.offerEndsAt ? new Date(CFG.offerEndsAt).getTime() : 0;
-    if (!end || isNaN(end)) { wrap.hidden = true; return; }
-    function tick() {
-      var left = end - Date.now();
-      if (left <= 0) {
-        wrap.innerHTML = '';
-        wrap.appendChild(el('p', 'note-line', 'العرض ده خلص، بس لسه فيه عروض تانية تحت.'));
-        clearInterval(wrap._t);
-        return;
-      }
-      var d = Math.floor(left / 86400000),
-          h = Math.floor((left % 86400000) / 3600000),
-          m = Math.floor((left % 3600000) / 60000),
-          sec = Math.floor((left % 60000) / 1000);
-      var box = el('div', 'count');
-      [[d, 'يوم'], [h, 'ساعة'], [m, 'دقيقة'], [sec, 'ثانية']].forEach(function (p) {
-        var c = el('div');
-        c.appendChild(el('b', null, String(p[0])));
-        c.appendChild(el('span', null, p[1]));
-        box.appendChild(c);
-      });
-      wrap.innerHTML = '';
-      wrap.appendChild(el('p', 'hint', 'العرض بينتهي بعد'));
-      wrap.appendChild(box);
-    }
-    tick();
-    wrap._t = setInterval(tick, 1000);
-  }
-
   /* ================== فيديو التفعيل ================== */
   function initVideo() {
     var slot = document.getElementById('video-slot');
@@ -2017,6 +2062,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     document.getElementById('code-input').addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') { ev.preventDefault(); applyCode(); }
     });
+    var ccBtn = document.getElementById('code-clear');
+    if (ccBtn) ccBtn.addEventListener('click', clearCode);
     document.getElementById('clear-cart').addEventListener('click', function () {
       state.cart = []; saveCart(); renderCart(); toast('السلة اتفضّت');
     });
@@ -2041,15 +2088,6 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (bn) bn.textContent = CFG.storeName;
     if (bt && CFG.tagline) bt.textContent = CFG.tagline;
 
-    var oc = document.getElementById('offer-code');
-    var op = document.getElementById('offer-pct');
-    var ac = document.getElementById('acc-code');
-    var ap = document.getElementById('acc-pct');
-    var pct = (Number(CFG.discountPercent) || 0) + '%';
-    if (oc) oc.textContent = CFG.discountCode;
-    if (op) op.textContent = pct;
-    if (ac) ac.textContent = CFG.discountCode;
-    if (ap) ap.textContent = pct;
 
     var tl = document.querySelector('#cart-form .note-line');
     if (tl && CFG.trustLine) tl.textContent = CFG.trustLine;
@@ -2069,7 +2107,6 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     renderReviews();
     initQR();
     initVideo();
-    initCountdown();
     loadSheet();
 
   }

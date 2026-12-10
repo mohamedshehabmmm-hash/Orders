@@ -590,8 +590,10 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     tagline: 'باقات إنترنت',
     whatsappNumber: '201109247309',
     currency: 'ج.م',
-    sheetUrl: '',
-    sheetName: '',
+    sheetUrl: 'https://docs.google.com/spreadsheets/d/1TltjYT-FUfmSyEOsTdrU0wSILvpJUoNf867zNqtVy8c/edit',
+    sheetName: 'الباقات',
+    reviewsSheetName: 'الآراء',
+    videoSheetName: 'الفيديو',
     discountCode: 'HAMO10',
     discountPercent: 10,
     discountCodes: { 'HAMO10': 10, 'HAMO-G1': 10, 'HAMO-G2': 10 },
@@ -813,6 +815,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       settled = true; clearTimeout(timer);
       if (pkgs && pkgs.length) { setPackages(pkgs, false); setNote('sheet'); }
       else { setPackages(SAMPLES, true); setNote(kind === 'empty' ? 'empty' : 'none'); }
+      try { loadExtraTabs(); } catch (e) {}
     }
     window.google = window.google || {};
     window.google.visualization = window.google.visualization || {};
@@ -827,6 +830,82 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     s.src = url; s.async = true;
     s.onerror = function () { done('error'); };
     document.head.appendChild(s);
+  }
+
+  /* ================== قراءة تبويبات الآراء والفيديو ================== */
+  var gvizPending = null;
+  function gvizInit() {
+    window.google = window.google || {};
+    window.google.visualization = window.google.visualization || {};
+    window.google.visualization.Query = window.google.visualization.Query || {};
+    window.google.visualization.Query.setResponse = function (resp) {
+      var fn = gvizPending; gvizPending = null;
+      if (fn) { try { fn(resp && resp.table); } catch (e) {} }
+    };
+  }
+  function gvizFetch(sheetName, cb) {
+    var url = gvizUrl(CFG.sheetUrl, sheetName);
+    if (!url) { try { cb(null); } catch (e) {} return; }
+    gvizInit();
+    gvizPending = cb;
+    var s = document.createElement('script');
+    s.src = url; s.async = true;
+    s.onerror = function () { if (gvizPending === cb) { gvizPending = null; try { cb(null); } catch (e) {} } };
+    document.head.appendChild(s);
+  }
+  function tabRows(table) {
+    if (!table || !table.cols) return [];
+    var labels = table.cols.map(function (c) { return norm(c && c.label); });
+    var out = [];
+    (table.rows || []).forEach(function (row) {
+      var c = (row && row.c) || [], o = {};
+      labels.forEach(function (lab, i) { if (lab) o[lab] = cellText(c[i]).trim(); });
+      out.push(o);
+    });
+    return out;
+  }
+  function pick(o) {
+    for (var i = 1; i < arguments.length; i++) {
+      var v = o[norm(arguments[i])];
+      if (v) return v;
+    }
+    return '';
+  }
+  function applyReviews(table) {
+    var rows = tabRows(table), list = [];
+    rows.forEach(function (r) {
+      var text = pick(r, 'الرأي', 'رأي', 'التعليق', 'تعليق');
+      if (!text) return;
+      list.push({
+        name: pick(r, 'اسم العميل', 'الاسم', 'اسم'),
+        text: text,
+        stars: Number(pick(r, 'التقييم', 'تقييم')) || 5
+      });
+    });
+    if (list.length) { CFG.reviews = list; renderReviews(); }
+  }
+  function videoEmbed(url) {
+    url = String(url || '').trim();
+    if (!url) return '';
+    var m = url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) || url.match(/youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+    if (m) return 'https://www.youtube.com/embed/' + m[1];
+    m = url.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/) || url.match(/[?&]id=([A-Za-z0-9_-]{10,})/);
+    if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+    return url;
+  }
+  function applyVideo(table) {
+    var rows = tabRows(table), raw = '';
+    rows.forEach(function (r) { if (!raw) raw = pick(r, 'رابط الفيديو', 'الفيديو', 'الرابط', 'رابط'); });
+    if (!raw) return;
+    CFG.videoUrl = videoEmbed(raw);
+    try { initVideo(); } catch (e) {}
+  }
+  function loadExtraTabs() {
+    if (!CFG.sheetUrl) return;
+    gvizFetch(CFG.reviewsSheetName || 'الآراء', function (table) {
+      applyReviews(table);
+      gvizFetch(CFG.videoSheetName || 'الفيديو', function (t2) { applyVideo(t2); });
+    });
   }
 
   /* ================== رسم الباقات ================== */
@@ -1574,13 +1653,26 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     slot.innerHTML = '';
     if (CFG.videoUrl) {
       var box = el('div', 'block');
-      var v = document.createElement('video');
-      v.src = CFG.videoUrl;
-      v.controls = true;
-      v.setAttribute('playsinline', '');
-      v.style.width = '100%';
-      v.style.borderRadius = '14px';
-      box.appendChild(v);
+      var src = String(CFG.videoUrl);
+      if (/youtube\.com\/embed|drive\.google\.com/.test(src)) {
+        var f = document.createElement('iframe');
+        f.src = src;
+        f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen');
+        f.setAttribute('allowfullscreen', '');
+        f.style.width = '100%';
+        f.style.aspectRatio = '16 / 9';
+        f.style.border = '0';
+        f.style.borderRadius = '14px';
+        box.appendChild(f);
+      } else {
+        var v = document.createElement('video');
+        v.src = src;
+        v.controls = true;
+        v.setAttribute('playsinline', '');
+        v.style.width = '100%';
+        v.style.borderRadius = '14px';
+        box.appendChild(v);
+      }
       slot.appendChild(box);
       return;
     }

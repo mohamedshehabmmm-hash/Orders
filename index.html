@@ -237,6 +237,29 @@ label{display:block;font-size:12.5px;font-weight:800;color:var(--text);margin:12
   background:linear-gradient(135deg,#12A05A,#0B6B37);color:#fff;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
 .grp-btn svg{width:16px;height:16px;fill:currentColor}
 
+/* ---------- شريط الخصم العام فوق الموقع ---------- */
+.salebar{position:fixed;top:0;left:0;right:0;z-index:70;height:36px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;background:linear-gradient(135deg,#14A99A 0%,#0F766E 58%,#0B5A55 100%);color:#fff;
+  font-family:inherit;text-decoration:none;border:0;box-shadow:0 6px 14px -10px rgba(11,27,38,.7)}
+.salebar .sb-badge{flex:0 0 auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.salebar .sb-txt{flex:0 0 auto;font-size:11.5px;font-weight:800;opacity:.95;white-space:nowrap}
+.salebar .sb-sp{flex:1 1 auto;min-width:0}
+.salebar .sb-clock{flex:0 0 auto;font-size:12.5px;font-weight:900;direction:ltr;
+  font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.salebar svg{flex:0 0 auto;width:15px;height:15px;fill:currentColor;opacity:.95}
+body.has-salebar{padding-top:36px}
+body.has-salebar .top{top:36px}
+
+/* ---------- خصم الباقة على الكارت ---------- */
+.price .was{font-size:14px;font-weight:800;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;margin-inline-end:7px}
+.pkg-disc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;
+  background:var(--tealL);border:1px solid #D9EAE6;border-radius:12px;padding:6px 10px}
+.pkg-disc.solo{width:max-content;max-width:100%}
+.pd-badge{font-size:11.5px;font-weight:900;color:var(--tealD)}
+.pkg-cd{font-style:normal;font-size:12.5px;font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums;direction:ltr}
+.ci-was{font-size:11px;color:var(--muted);text-decoration:line-through;margin-inline-end:5px}
+
 /* ---------- عدّاد الخصم ---------- */
 .cd{background:var(--grad);color:#fff;border-radius:18px;padding:12px 14px;margin:0 0 14px;
   box-shadow:0 14px 26px -18px rgba(15,118,110,.95)}
@@ -381,6 +404,13 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 </script>
 </head>
 <body>
+<a class="salebar" id="salebar" hidden target="_blank" rel="noopener" aria-label="خصم على جميع الباقات">
+  <span class="sb-txt"></span>
+  <span class="sb-badge"></span>
+  <span class="sb-sp"></span>
+  <span class="sb-clock" hidden></span>
+  <svg class="sb-wa" hidden viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.4-2.9 10 10 0 0 1-2-3.2c-.2-.6-.2-1.2 0-1.7.2-.4.7-1 .9-1.2.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.1-.3.3-.1.5.5.9 1.1 1.6 1.9 2.1.5.4 1 .6 1.3.7.2.1.4.1.6-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.4.1.2.1.7-.1 1.3Z"/></svg>
+</a>
 
 <header class="top">
   <div class="top-in">
@@ -812,6 +842,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   var ORDERS_URL = '';
   /* رابط جروب الواتس (من «الإعدادات»)، فاضي = الدعوة مش بتظهر خالص */
   var GROUP_URL = '';
+  /* الخصم العام (من «الإعدادات»): نسبة + تاريخ انتهاء اختياري */
+  var SITE_DISC = { pct: 0, end: 0 };
   /* أرقام الواتساب لكل شبكة، بتتقري من تبويب «الإعدادات». فاضية = الرقم القديم */
   var NET_PHONES = { et: '', vf: '', or: '', we: '' };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -883,7 +915,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     return m ? parseFloat(m[0]) : 0;
   }
   function ppg(p) {
-    var g = gbNum(p), pr = toNum(p.price);
+    var g = gbNum(p), pr = pkgEff(p);
     return (g > 0 && pr > 0) ? pr / g : null;
   }
   function siteBase() {
@@ -936,7 +968,9 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     notes: ['ملاحظات', 'ملاحظة', 'تفاصيل', 'وصف', 'notes', 'note', 'description'],
     featured: ['مميزة', 'مميز', 'الأكثر طلبا', 'الاكثر طلبا', 'الأكثر مبيعا', 'الاكثر مبيعا', 'featured', 'popular', 'best'],
     network: ['الشبكة', 'شبكة', 'الشركة', 'الشريحة', 'operator', 'network', 'carrier'],
-    status: ['الحالة', 'حالة', 'الوضع', 'status', 'available']
+    status: ['الحالة', 'حالة', 'الوضع', 'status', 'available'],
+    disc: ['خصم %', 'خصم%', 'الخصم', 'نسبة الخصم', 'خصم', 'discount', 'disc'],
+    discEnd: ['الخصم ينتهي', 'الخصم ينتهى', 'ينتهي الخصم', 'ينتهى الخصم', 'نهاية الخصم', 'اخر الخصم', 'discount end', 'discend', 'discount until']
   };
   var IDX = {};
   Object.keys(ALIASES).forEach(function (k) { IDX[k] = ALIASES[k].map(norm); });
@@ -979,12 +1013,13 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
         iStat = findCol(labels, 'status'),
         iFeat = findCols(labels, 'featured');
     var out = [];
+    var iDisc = findCol(labels, 'disc'), iDiscEnd = findCol(labels, 'discEnd');
     (table.rows || []).forEach(function (row) {
       var c = (row && row.c) || [];
       var name = trimTxt(cellText(c[iName]));
       if (!name) return;
       var stat = iStat > -1 ? norm(cellText(c[iStat])) : '';
-      out.push({
+      var o = {
         name: name,
         price: iPrice > -1 ? trimTxt(cellText(c[iPrice])) : '',
         gb: iGb > -1 ? trimTxt(cellText(c[iGb])) : '',
@@ -996,7 +1031,14 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
           return ['نعم', 'ايوه', '1', 'true', 'yes', '✓', '✔'].indexOf(norm(cellText(c[ix]))) !== -1;
         }) : false,
         soldOut: stat ? SOLD_WORDS.indexOf(stat) !== -1 : false
-      });
+      };
+      /* خصم الباقة: نسبة + تاريخ انتهاء (اختياري) */
+      var dv = iDisc > -1 ? toNum(cellText(c[iDisc])) : 0;
+      o.disc = (dv > 0 && dv <= 100) ? dv : 0;
+      var ev = iDiscEnd > -1 ? String(cellText(c[iDiscEnd]) || '').trim() : '';
+      if (!ev) o.discEnd = 0;
+      else { var et = couponExpiry(ev); o.discEnd = et > 0 ? et : -1; }
+      out.push(o);
     });
     return out;
   }
@@ -1162,6 +1204,9 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   function settingKey(label) {
     var n = norm(label);
     if (!n) return '';
+    /* الخصم العام لازم يتقرا قبل «ينتهي» و«نص» عشان ميختلطش بالإعلان */
+    if (/خصم|discount/.test(n) && /ينتهي|ينتهى|لحد|اخر|end/.test(n)) return 'siteDiscEnd';
+    if (/خصم|discount/.test(n)) return 'siteDisc';
     if (/نص/.test(n)) return 'text';
     if (/شغال|مفعل|حاله/.test(n)) return 'enabled';
     if (/ينتهي|ينتهى|لحد/.test(n)) return 'to';
@@ -1249,6 +1294,15 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     GROUP_URL = okGroup(map.group);
     try { cdTick(); } catch (e) {}
+
+    /* الخصم العام: فاضي = مفيش خصم، تاريخ مش مفهوم = مفيش خصم كمان */
+    var sp = toNum(map.siteDisc);
+    SITE_DISC.pct = (sp > 0 && sp <= 100) ? sp : 0;
+    var sev = String(map.siteDiscEnd || '').trim();
+    if (!sev) SITE_DISC.end = 0;
+    else { var seT = couponExpiry(sev); SITE_DISC.end = seT > 0 ? seT : -1; }
+    updateSaleBar();
+    refreshCards();
 
     NET_PHONES.et = okPhone(map['num:et']);
     NET_PHONES.vf = okPhone(map['num:vf']);
@@ -1408,7 +1462,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       if (String(p.network || '') !== name) return;
       n++;
       if (p.soldOut) return;
-      var v = toNum(p.price);
+      var v = pkgEff(p);
       if (v > 0 && (min === null || v < min)) min = v;
     });
     if (min) return 'من ' + money(min);
@@ -1461,6 +1515,121 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     return /^[\d.,]+$/.test(s) ? s + ' جيجا' : s;
   }
 
+  /* ================== خصم الباقة (من تبويب «الباقات») ================== */
+  /* الخصم شغال لو فيه نسبة، والتاريخ إما فاضي (خصم مفتوح) أو لسه ما جاش.
+     تاريخ مش مفهوم = مفيش خصم، عشان الغلطة متبقاش خصم دايم */
+  function pkgOwnLive(p) {
+    if (!p || !(p.disc > 0)) return false;
+    if (p.discEnd === -1) return false;
+    if (!p.discEnd) return true;
+    return Date.now() < p.discEnd;
+  }
+  function siteDiscLive() {
+    if (!(SITE_DISC.pct > 0)) return false;
+    if (SITE_DISC.end === -1) return false;
+    if (!SITE_DISC.end) return true;
+    return Date.now() < SITE_DISC.end;
+  }
+  /* خصم الباقة الفعلي: الأكبر بين خصم الباقة والخصم العام، مش الاتنين مع بعض */
+  function pkgBest(p) {
+    var own = pkgOwnLive(p) ? p.disc : 0;
+    var site = siteDiscLive() ? SITE_DISC.pct : 0;
+    if (own > 0 && own >= site) return { pct: own, end: p.discEnd || 0, site: false };
+    if (site > 0) return { pct: site, end: SITE_DISC.end || 0, site: true };
+    return null;
+  }
+  function pkgDiscLive(p) { return !!pkgBest(p); }
+  function pkgList(p) { return toNum(p && p.price); }
+  function pkgEff(p) {
+    var list = pkgList(p), b = pkgBest(p);
+    if (!(list > 0) || !b) return list;
+    return Math.round(list * (100 - b.pct)) / 100;
+  }
+  function pkgByKey(key) {
+    for (var i = 0; i < state.packages.length; i++) {
+      if (keyOf(state.packages[i]) === key) return state.packages[i];
+    }
+    return null;
+  }
+  /* سعر القطعة في السلة: بيفضل متابع للشيت، فأول ما الخصم يخلص يرجع للسعر العادي */
+  function itemPrice(it) {
+    var p = pkgByKey(it.key);
+    if (p) return pkgEff(p);
+    var list = toNum(it.list != null ? it.list : it.price);
+    var d = toNum(it.disc);
+    if (d > 0 && list > 0 && (!it.discEnd || Date.now() < it.discEnd)) return Math.round(list * (100 - d)) / 100;
+    return list;
+  }
+  /* مجموع السلة اللي الكود بيتحسب عليه: الباقات اللي ماعليهاش خصم بس */
+  function couponBase() {
+    return state.cart.reduce(function (a, b) {
+      var up = itemPrice(b);
+      var p = pkgByKey(b.key);
+      var list = toNum(p ? p.price : (b.list != null ? b.list : b.price));
+      return a + (up < list ? 0 : up * b.qty);
+    }, 0);
+  }
+  function hms(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    return two(Math.floor(s / 3600)) + ':' + two(Math.floor((s % 3600) / 60)) + ':' + two(s % 60);
+  }
+  /* شريط الخصم العام فوق: بيظهر بس طول ما الخصم شغال، ومختفي تمامًا لو مفيش */
+  function updateSaleBar() {
+    var bar = document.getElementById('salebar');
+    if (!bar) return;
+    if (!siteDiscLive()) {
+      if (!bar.hidden) {
+        bar.hidden = true;
+        bar.removeAttribute('href');
+        document.body.classList.remove('has-salebar');
+      }
+      return;
+    }
+    var bd = bar.querySelector('.sb-badge'), tx = bar.querySelector('.sb-txt'),
+        ck = bar.querySelector('.sb-clock'), ic = bar.querySelector('.sb-wa');
+    if (tx) tx.textContent = 'خصم على جميع الباقات';
+    if (bd) bd.textContent = SITE_DISC.pct + '%';
+    if (ck) {
+      if (SITE_DISC.end > 0) { ck.textContent = hms(SITE_DISC.end - Date.now()); ck.hidden = false; }
+      else ck.hidden = true;
+    }
+    if (ic) { if (GROUP_URL) ic.removeAttribute('hidden'); else ic.setAttribute('hidden', ''); }
+    if (GROUP_URL) bar.setAttribute('href', GROUP_URL);
+    else bar.removeAttribute('href');
+    if (bar.hidden) {
+      bar.hidden = false;
+      document.body.classList.add('has-salebar');
+    }
+  }
+
+  function refreshCards() {
+    try { renderHome(); } catch (e) {}
+    try { renderCatalog(); } catch (e) {}
+    try { renderOffers(); } catch (e) {}
+    try { renderCart(); } catch (e) {}
+  }
+  var pkgLast = 0;
+  function pkgTick() {
+    var now = Date.now(), dirty = false;
+    var els = document.querySelectorAll('.pkg-cd');
+    for (var i = 0; i < els.length; i++) {
+      var end = +els[i].getAttribute('data-end') || 0;
+      if (!end) continue;
+      els[i].textContent = hms(end - now);
+      if (end <= now) dirty = true;
+    }
+    if (pkgLast) {
+      for (var j = 0; j < state.packages.length; j++) {
+        var p = state.packages[j];
+        if (p.discEnd > 0 && p.discEnd > pkgLast && p.discEnd <= now) { dirty = true; break; }
+      }
+      if (SITE_DISC.end > 0 && SITE_DISC.end > pkgLast && SITE_DISC.end <= now) dirty = true;
+    }
+    pkgLast = now;
+    updateSaleBar();
+    if (dirty) refreshCards();
+  }
+
   function cardEl(p) {
     var card = el('article', 'pkg' + (p.featured && !p.soldOut ? ' feat' : '') + (p.soldOut ? ' out' : ''));
     var nk = netKey(p.network);
@@ -1496,10 +1665,15 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     var bottom = el('div', 'pkg-bottom');
     var price = el('div', 'price');
-    var n = toNum(p.price);
-    var pl = n > 0 ? money(n) : String(p.price || '-');
+    var n = pkgList(p), eff = pkgEff(p);
+    var pl = eff > 0 ? money(eff) : String(p.price || '-');
     var cur = String(CFG.currency || '');
-    if (n > 0 && cur && pl.slice(-cur.length) === cur) {
+    if (n > eff && eff > 0) {
+      var wasTxt = money(n);
+      if (cur && wasTxt.slice(-cur.length) === cur) wasTxt = wasTxt.slice(0, -cur.length).trim();
+      price.appendChild(el('s', 'was', wasTxt));
+    }
+    if (eff > 0 && cur && pl.slice(-cur.length) === cur) {
       price.appendChild(el('b', null, pl.slice(0, -cur.length).trim()));
       price.appendChild(el('small', 'cur', cur));
     } else {
@@ -1517,6 +1691,19 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     else add.addEventListener('click', function () { addToCart(p); });
     bottom.appendChild(add);
     card.appendChild(bottom);
+
+    var bd = pkgBest(p);
+    if (bd) {
+      var drow = el('div', 'pkg-disc');
+      drow.appendChild(el('span', 'pd-badge', 'خصم ' + bd.pct + '%'));
+      if (!(bd.end > 0)) drow.className = 'pkg-disc solo';
+      if (bd.end > 0) {
+        var cdn = el('i', 'pkg-cd', hms(bd.end - Date.now()));
+        cdn.setAttribute('data-end', String(bd.end));
+        drow.appendChild(cdn);
+      }
+      card.appendChild(drow);
+    }
 
     var actions = el('div', 'pkg-actions');
     var ask = el('button', 'mini', 'اسأل عن الباقة');
@@ -1540,7 +1727,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (bits.length) lines.push(bits.join('، '));
     if (p.mix) lines.push('ميكس: ' + p.mix);
     if (p.notes) lines.push(p.notes);
-    var n = toNum(p.price);
+    var n = pkgEff(p);
     if (n > 0) lines.push('السعر: ' + money(n));
     lines.push('');
     lines.push('سؤالي: ');
@@ -1559,7 +1746,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (gbText(p.gb)) bits.push(gbText(p.gb));
     if (p.duration) bits.push(p.duration);
     if (p.network) bits.push(p.network);
-    var n = toNum(p.price);
+    var n = pkgEff(p);
     return 'باقة ' + p.name + (bits.length ? ' (' + bits.join('، ') + ')' : '') +
       (n > 0 ? ' بسعر ' + money(n) : '') + ' من ' + CFG.storeName;
   }
@@ -1626,7 +1813,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (it) it.qty += 1;
     else state.cart.push({
       key: key, name: p.name, gb: p.gb || '', mix: p.mix || '', duration: p.duration || '',
-      network: p.network || '', notes: p.notes || '', price: toNum(p.price), qty: 1
+      network: p.network || '', notes: p.notes || '', price: toNum(p.price), qty: 1,
+      list: toNum(p.price), disc: toNum(p.disc), discEnd: p.discEnd > 0 ? p.discEnd : 0
     });
     saveCart(); renderCart(); toast('اتضافت للسلة ✓');
   }
@@ -1642,7 +1830,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     saveCart(); renderCart();
   }
   function cartCount() { return state.cart.reduce(function (a, b) { return a + b.qty; }, 0); }
-  function subtotal() { return state.cart.reduce(function (a, b) { return a + (b.price || 0) * b.qty; }, 0); }
+  function subtotal() { return state.cart.reduce(function (a, b) { return a + itemPrice(b) * b.qty; }, 0); }
   /* ================== الكوبونات (من الشيت) ================== */
   var OFF_WORDS = ['لا', 'مش', 'متوقف', 'ايقاف', 'مقفول', 'off', 'false', '0', 'no', 'stop', 'closed', 'expired'];
   function couponOff(v) {
@@ -1710,7 +1898,9 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (!c.active) return { status: 'off' };
     if (c.exp < 0) return { status: 'baddate' };
     if (c.exp && Date.now() > c.exp) return { status: 'expired' };
-    if (c.min > 0 && subtotal() < c.min) return { status: 'min', c: c };
+    /* الكود مش بيتحسب على باقات عليها خصم */
+    if (state.cart.length && !(couponBase() > 0)) return { status: 'pkgdisc' };
+    if (c.min > 0 && couponBase() < c.min) return { status: 'min', c: c };
     if (!(c.pct > 0)) return { status: 'unknown' };
     return { status: 'ok', c: c, pct: c.pct };
   }
@@ -1720,6 +1910,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (st.status === 'expired') return 'الكود ده انتهت مدته.';
     if (st.status === 'baddate') return 'الكود مش متسجل صح، كلم المتجر.';
     if (st.status === 'min') return 'الكود شغال من أول ' + money(st.c.min) + '.';
+    if (st.status === 'pkgdisc') return 'الكود مش بيتحسب على باقات عليها خصم.';
     return 'الكود مش صح، اتأكد منه.';
   }
   /* ================== العدّاد التنازلي للخصم ================== */
@@ -1746,8 +1937,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   var CD_HOSTS = ['offers-cd', 'cart-cd'], CD_REF = {};
   var GRP_HOSTS = ['offers-grp', 'cart-grp'], GRP_REF = {};
   function grpBuild(host) {
-    host.innerHTML = '<div class="grp-txt"><b>مش معاك كود؟</b>' +
-      '<span>انضم للجروب وهتلاقي الكود فيه</span></div>' +
+    host.innerHTML = '<div class="grp-txt"><b>مش معاك الكود؟</b>' +
+      '<span>انضم لجروب الواتس</span></div>' +
       '<a class="grp-btn" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.4-2.9 10 10 0 0 1-2-3.2c-.2-.6-.2-1.2 0-1.7.2-.4.7-1 .9-1.2.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.1-.3.3-.1.5.5.9 1.1 1.6 1.9 2.1.5.4 1 .6 1.3.7.2.1.4.1.6-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.4.1.2.1.7-.1 1.3Z"/></svg>' +
       'افتح الجروب</a>';
@@ -1772,17 +1963,30 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     return { host: host, r: CD_REF[id] };
   }
   /* بيرسم العدّاد في المكانين ويرجّع الثواني الباقية (0 = مفيش عرض شغال) */
-  function cdTick() {
+  /* اللي العدّاد بيعرضه: الخصم العام لو شغال بوقت، وإلا كود الخصم */
+  function livePromo() {
+    if (siteDiscLive() && SITE_DISC.end > 0) {
+      return { kind: 'site', pct: SITE_DISC.pct, end: SITE_DISC.end, code: '' };
+    }
     var c = countdownCoupon();
-    var left = c ? Math.max(0, c.exp - Date.now()) : 0;
+    return c ? { kind: 'coupon', pct: c.pct, end: c.exp, code: c.code } : null;
+  }
+  function cdTick() {
+    var c = livePromo();
+    var left = c ? Math.max(0, c.end - Date.now()) : 0;
     var secs = Math.floor(left / 1000);
     for (var i = 0; i < CD_HOSTS.length; i++) {
       var box = cdRefs(CD_HOSTS[i]);
       if (!box) continue;
       if (!c || left <= 0) { box.host.hidden = true; continue; }
       box.host.hidden = false;
-      box.r.title.textContent = 'خصم ' + c.pct + '%';
-      box.r.code.textContent = 'كود ' + c.code;
+      if (c.kind === 'site') {
+        box.r.title.textContent = 'خصم على جميع الباقات';
+        box.r.code.textContent = c.pct + '%';
+      } else {
+        box.r.title.textContent = 'خصم ' + c.pct + '%';
+        box.r.code.textContent = 'كود ' + c.code;
+      }
       box.r.h.textContent = two(Math.floor(secs / 3600));
       box.r.m.textContent = two(Math.floor((secs % 3600) / 60));
       box.r.s.textContent = two(secs % 60);
@@ -1804,6 +2008,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (cdTimer) { cdTick(); return; }
     cdTick();
     cdTimer = setInterval(function () {
+      try { pkgTick(); } catch (e) {}
       var left = cdTick();
       /* خلص الوقت: نشيل الخصم من السلة ونخفي العدّاد */
       if (cdLastLeft > 0 && left <= 0) {
@@ -1823,7 +2028,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   }
   function discAmount() {
     var p = discPercent();
-    return p ? Math.round(subtotal() * p) / 100 : 0;
+    return p ? Math.round(couponBase() * p) / 100 : 0;
   }
   function grandTotal() { return Math.max(0, subtotal() - discAmount()); }
 
@@ -1870,7 +2075,11 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       if (it.duration) bits.push(it.duration);
       if (it.network) bits.push(it.network);
       if (bits.length) info.appendChild(el('small', null, bits.join(' • ')));
-      info.appendChild(el('span', 'ci-price', money(it.price) + ' × ' + it.qty));
+      var up = itemPrice(it), lp = toNum(it.list != null ? it.list : it.price);
+      var priceEl = el('span', 'ci-price');
+      if (lp > up) { priceEl.appendChild(el('s', 'ci-was', money(lp))); priceEl.appendChild(document.createTextNode(money(up) + ' × ' + it.qty)); }
+      else priceEl.textContent = money(up) + ' × ' + it.qty;
+      info.appendChild(priceEl);
       row.appendChild(info);
 
       var qty = el('div', 'qty');
@@ -1899,13 +2108,19 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       dRow.hidden = false;
       document.getElementById('sum-disc-code').textContent = '(كود ' + state.code + ')';
       document.getElementById('sum-disc').textContent = money(discAmount());
-      okn.hidden = false; okn.textContent = 'الكود شغال: خصم ' + p + '%';
+      okn.hidden = false;
+      okn.textContent = 'الكود شغال: خصم ' + p + '%' +
+        (couponBase() < subtotal() - 0.001 ? ' — على الباقات اللي ماعليهاش خصم بس' : '');
       if (clr) clr.style.display = '';
     } else {
       dRow.hidden = true;
       okn.hidden = true;
       if (clr) clr.style.display = 'none';
-      if (st.status !== 'none' && st.status !== 'ok') {
+      if (st.status === 'pkgdisc') {
+        okn.hidden = false;
+        okn.textContent = 'الكود مش بيتحسب على باقات عليها خصم.';
+        err('code-err', false);
+      } else if (st.status !== 'none' && st.status !== 'ok') {
         var ce = document.getElementById('code-err');
         if (ce) ce.textContent = couponMsg(st);
         err('code-err', true);
@@ -1936,8 +2151,9 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       if (it.mix) lines.push('   ميكس: ' + it.mix);
       if (it.notes) lines.push('   ملاحظات: ' + it.notes);
       lines.push('   الكمية: ' + it.qty);
-      lines.push('   سعر الباقة: ' + money(it.price));
-      lines.push('   الإجمالي: ' + money(it.price * it.qty));
+      var up = itemPrice(it), lp = toNum(it.list != null ? it.list : it.price);
+      lines.push('   سعر الباقة: ' + money(up) + (lp > up ? ' (بدل ' + money(lp) + ')' : ''));
+      lines.push('   الإجمالي: ' + money(up * it.qty));
     });
     lines.push('');
     lines.push('الإجمالي: ' + money(subtotal()));
@@ -1997,7 +2213,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       total: grandTotal(), subtotal: subtotal(),
       code: state.code || '',
       items: state.cart.map(function (it) {
-        return { name: it.name, qty: it.qty, price: it.price, gb: it.gb, mix: it.mix || '', duration: it.duration, network: it.network, key: it.key };
+        return { name: it.name, qty: it.qty, price: itemPrice(it), list: toNum(it.list != null ? it.list : it.price), gb: it.gb, mix: it.mix || '', duration: it.duration, network: it.network, key: it.key };
       })
     };
     state.orders.unshift(entry);
@@ -2112,11 +2328,12 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     }
     state.code = v.toUpperCase();
     var st = couponState();
-    if (st.status === 'ok') {
+    if (st.status === 'ok' || st.status === 'pkgdisc') {
       lsSet(LS_CODE, state.code);
       renderCart();
       err('code-err', false);
-      toast('الكود اشتغل: خصم ' + st.pct + '%');
+      toast(st.status === 'ok' ? 'الكود اشتغل: خصم ' + st.pct + '%'
+        : 'الكود متسجل، بس مش بيتحسب على باقات عليها خصم');
     } else {
       if (st.status !== 'wait') { state.code = ''; lsDel(LS_CODE); }
       renderCart();
@@ -2585,7 +2802,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       out.innerHTML = '';
       if (!pa || !pb) return;
       var rows = [
-        ['السعر', money(toNum(pa.price)), money(toNum(pb.price))]
+        ['السعر', money(pkgEff(pa)), money(pkgEff(pb))]
       ];
       if (pa.mix || pb.mix) rows.push(['ميكس', pa.mix || '-', pb.mix || '-']);
       rows.push(
@@ -2847,6 +3064,11 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     parseGviz: parseGviz, gvizUrl: gvizUrl, money: money,
     couponExpiry: couponExpiry, countdownCoupon: countdownCoupon, cdTick: cdTick,
     okGroup: okGroup, setGroup: function (u) { GROUP_URL = okGroup(u); cdTick(); return GROUP_URL; },
+    pkgEff: pkgEff, pkgDiscLive: pkgDiscLive, itemPrice: itemPrice, pkgTick: pkgTick,
+    couponBase: couponBase, couponState: couponState, discAmount: discAmount,
+    pkgBest: pkgBest, siteDisc: function () { return SITE_DISC; }, livePromo: livePromo,
+    setSite: function (pct, end) { SITE_DISC.pct = pct || 0; SITE_DISC.end = end || 0; updateSaleBar(); refreshCards(); return SITE_DISC; },
+    updateSaleBar: updateSaleBar,
     addToCart: addToCart, subtotal: subtotal, grandTotal: grandTotal,
     orderMessage: orderMessage, buildWaLink: buildWaLink, waNumber: waNumber,
     waForKey: waForKey, waForNetwork: waForNetwork, cartNetwork: cartNetwork, netPhones: NET_PHONES,

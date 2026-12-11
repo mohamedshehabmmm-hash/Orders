@@ -200,6 +200,16 @@ label{display:block;font-size:12.5px;font-weight:700;color:#cfc9bb;margin:12px 0
 .err{display:none;font-size:12px;font-weight:700;color:#ff8f8f;margin:6px 0 0}
 .err.on{display:block}
 .note-line{font-size:11.5px;color:var(--gold2);font-weight:700;margin:8px 0 0}
+/* ---------- المتصفح الداخلي (واتساب وغيره) ---------- */
+a.btn{text-decoration:none}
+.urlbox{margin-top:10px}
+.urlbox input{
+  display:block;width:100%;min-height:44px;border-radius:11px;border:1px solid #262626;background:#0f0f0f;
+  color:var(--gold2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
+  direction:ltr;text-align:left;padding:0 8px;letter-spacing:-.2px;
+}
+.urlbox .mini{width:100%;min-height:44px;margin-top:8px;font-size:12.5px}
+.urlbox .mini.pulse{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 3px rgba(217,178,76,.22)}
 .empty{text-align:center;padding:34px 14px;color:var(--muted);font-size:13.5px}
 .empty .big{font-size:34px;display:block;margin-bottom:8px}
 
@@ -427,6 +437,20 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
   <!-- ================= الحساب ================= -->
   <section class="view" id="view-account">
+    <div class="block" id="acc-inapp" hidden>
+      <h3>سجّل الدخول من المتصفح</h3>
+      <p class="hint">إنت فاتح الموقع من جوه واتساب، وجوجل مش بتسمح بالدخول من جوه التطبيقات دي. دوس الزرار اللي تحت وهيفتح المتصفح اللي عندك على نفس الصفحة، والدخول هيكون شغال. الأوردر شغال من غير حساب برضه.</p>
+      <a class="btn btn-gold btn-block" id="inapp-open" href="https://mohamedshehabmmm-hash.github.io/Orders/" target="_blank" rel="noopener" style="margin-top:12px">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></svg>
+        <span id="inapp-open-txt">افتح في المتصفح</span>
+      </a>
+      <p class="note-line" style="margin:12px 0 0">لو الزرار مش فتح المتصفح، انسخ اللينك ده وافتحه بنفسك:</p>
+      <div class="urlbox">
+        <input id="inapp-url" type="text" readonly dir="ltr" value="https://mohamedshehabmmm-hash.github.io/Orders/" aria-label="لينك الموقع" spellcheck="false">
+        <button class="mini" type="button" id="inapp-copy">انسخ اللينك</button>
+      </div>
+    </div>
+
     <div class="block" id="acc-google" hidden>
       <h3>دخول بجوجل</h3>
       <p class="hint" id="acc-google-hint">الدخول اختياري، والأوردر شغال عادي من غيره.</p>
@@ -1542,6 +1566,121 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     toast('الكود اتشال');
   }
 
+  /* ================== المتصفح الداخلي (واتساب / إنستجرام / غيره) ================== */
+  var SITE_URL = 'https://mohamedshehabmmm-hash.github.io/Orders/';
+  var ACCOUNT_URL = SITE_URL + '?v=account';
+
+  function envAppName() {
+    var ua = navigator.userAgent || '';
+    var m = [
+      [/WhatsApp/i, 'واتساب'],
+      [/Instagram/i, 'إنستجرام'],
+      [/MessengerForiOS|Orca-Android|FBAN\/Messenger|FB_IAB\/Orca/i, 'ماسنجر'],
+      [/FBAN|FBAV|FB_IAB|FB4A|FBIOS/i, 'فيسبوك'],
+      [/TikTok|musical_ly|BytedanceWebview|trill_/i, 'تيك توك'],
+      [/Telegram/i, 'تليجرام'],
+      [/MicroMessenger/i, 'ويتشات'],
+      [/Snapchat/i, 'سناب شات'],
+      [/LinkedInApp/i, 'لينكدإن'],
+      [/Pinterest/i, 'بينترست'],
+      [/Twitter/i, 'تويتر'],
+      [/\bLine\/|LIFF/i, 'لاين'],
+      [/GSA\//, 'تطبيق جوجل']
+    ];
+    for (var i = 0; i < m.length; i++) { if (m[i][0].test(ua)) return m[i][1]; }
+    return '';
+  }
+
+  function envIsWebview() {
+    var ua = navigator.userAgent || '';
+    if (envAppName()) return true;
+    if (/Android/i.test(ua) && /; wv\)/.test(ua)) return true;
+    if (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//.test(ua)) return true;
+    return false;
+  }
+
+  /* فايربيز محتاج sessionStorage عشان يكمل أي دخول، ولو مش متاح مفيش فايدة نحاول */
+  function storageWorks() {
+    try {
+      var k = '__hamo_probe';
+      window.sessionStorage.setItem(k, '1');
+      window.sessionStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function authEnvBlocked() { return envIsWebview() || !storageWorks(); }
+
+  function showBrowserHelp() {
+    var g = document.getElementById('acc-google');
+    var b = document.getElementById('acc-inapp');
+    if (g) g.hidden = true;
+    if (b) b.hidden = false;
+  }
+
+  function copyUrl(done) {
+    var inp = document.getElementById('inapp-url');
+    function legacy() {
+      if (!inp) { done(false); return; }
+      try {
+        inp.focus();
+        inp.select();
+        try { inp.setSelectionRange(0, 999); } catch (e2) {}
+        done(!!document.execCommand('copy'));
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SITE_URL).then(function () { done(true); }, legacy);
+        return;
+      }
+    } catch (e) {}
+    legacy();
+  }
+
+  function initBrowserHelp() {
+    var ua = navigator.userAgent || '';
+    var inp = document.getElementById('inapp-url');
+    var cp = document.getElementById('inapp-copy');
+    var op = document.getElementById('inapp-open');
+    var ot = document.getElementById('inapp-open-txt');
+    if (inp) {
+      inp.value = SITE_URL;
+      inp.addEventListener('focus', function () { try { inp.select(); } catch (e) {} });
+      inp.addEventListener('click', function () { try { inp.select(); } catch (e) {} });
+    }
+    if (op) {
+      if (ot) ot.textContent = 'افتح في المتصفح';
+      if (/Android/i.test(ua)) {
+        /* من غير package: أندرويد يفتح المتصفح الافتراضي بتاع العميل، أي متصفح يكون.
+           والفتحة دي بتوصل على صفحة الحساب على طول، عشان الدخول يبقى دوسة واحدة */
+        op.setAttribute('href', 'intent://' + ACCOUNT_URL.replace(/^https?:\/\//, '') +
+          '#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=' +
+          encodeURIComponent(ACCOUNT_URL) + ';end');
+        op.removeAttribute('target');
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        op.setAttribute('href', 'x-safari-' + ACCOUNT_URL);
+        op.removeAttribute('target');
+      }
+      op.addEventListener('click', function () {
+        /* لو الصفحة لسه ظاهرة بعد ثانيتين يبقى مفيش متصفح اتفتح: نلفت النظر للينك */
+        setTimeout(function () {
+          if (document.hidden) return;
+          if (cp) {
+            cp.classList.add('pulse');
+            try { cp.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+          }
+          toast('مفيش متصفح اتفتح، انسخ اللينك وافتحه بنفسك');
+        }, 2000);
+      });
+    }
+    if (cp) {
+      cp.addEventListener('click', function () {
+        copyUrl(function (ok) { toast(ok ? 'اللينك اتنسخ' : 'علّم على اللينك وانسخه بإيدك'); });
+      });
+    }
+  }
+
   /* ================== دخول بجوجل (فايربيز) ================== */
   var FIREBASE_CONFIG = {
     apiKey: 'AIzaSyBmPq9hnU-b6nZxCAjblKFsGMgKbW6oNrE',
@@ -1633,19 +1772,14 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
   function fbSignIn() {
     if (!fbConfigured()) { toast('الدخول بجوجل هيتفتح قريب'); return; }
+    if (authEnvBlocked()) { showBrowserHelp(); return; }
     if (FB.busy) return;
     FB.busy = true;
     fbPaintUser();
     fbStart().then(function () {
       var provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
-      return FB.auth.signInWithPopup(provider).catch(function (e) {
-        var code = (e && e.code) || '';
-        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/cancelled-popup-request') {
-          return FB.auth.signInWithRedirect(provider);
-        }
-        throw e;
-      });
+      return FB.auth.signInWithPopup(provider);
     }).then(function () {
       FB.busy = false;
       fbPaintUser();
@@ -1654,8 +1788,16 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       fbPaintUser();
       var code = (e && e.code) || '';
       if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+      /* مفيش أي تحويل (redirect) هنا: التحويل على جيت هاب مش بيشتغل أصلاً،
+         وكان هو اللي بيوصل العميل لصفحة الخطأ الخام من فايربيز */
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported') {
+        showBrowserHelp();
+        toast('افتح الموقع في المتصفح وسجّل من هناك');
+        return;
+      }
       if (code === 'auth/unauthorized-domain') toast('الدومين مش مضاف في فايربيز');
       else if (code === 'auth/operation-not-allowed') toast('الدخول بجوجل مش متفعّل في فايربيز');
+      else if (code === 'auth/network-request-failed') toast('النت واقع شوية، جرّب تاني');
       else toast('مش عارف أدخّلك دلوقتي، جرّب تاني');
     });
   }
@@ -1673,6 +1815,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     var box = document.getElementById('acc-google');
     if (!box) return;
     if (!fbConfigured()) { box.hidden = true; return; }
+    if (authEnvBlocked()) { showBrowserHelp(); return; }
     box.hidden = false;
     var u = FB.user;
     var img = document.getElementById('acc-photo');
@@ -1729,7 +1872,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   /* the SDK only loads when someone opens the account page or the cart,
      so a plain visit stays light and quiet */
   function fbTouch() {
-    if (!fbConfigured() || FB.tried) return;
+    if (!fbConfigured() || FB.tried || authEnvBlocked()) return;
     FB.tried = true;
     fbStart().catch(function () {});
   }
@@ -2078,6 +2221,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     var hp = String(location.hash || '').replace('#', '').split(';');
     var hv = VIEWS.indexOf(hp[0]) !== -1 ? hp[0] : 'home';
     showView(hv);
+    /* جاي من زرار «افتح في المتصفح»؟ نفتح صفحة الحساب على طول */
+    if (/[?&]v=account(&|$)/.test(location.search)) showView('account');
     if (hp[1] && hp[1].indexOf('p=') === 0) state.focus = parseInt(hp[1].slice(2), 10);
   }
 
@@ -2100,6 +2245,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     bind();
     initAccount();
+    initBrowserHelp();
     fbAccountInit();
     initPicker();
     renderCart();

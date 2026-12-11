@@ -225,6 +225,34 @@ label{display:block;font-size:12.5px;font-weight:800;color:var(--text);margin:12
 .err{display:none;font-size:12px;font-weight:700;color:#C81E1E;margin:6px 0 0}
 .err.on{display:block}
 .note-line{font-size:11.5px;color:var(--teal);font-weight:800;margin:8px 0 0}
+/* ---------- أشهر الباقات / دعوة الجروب ---------- */
+.best-note{margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:700;line-height:1.7;text-align:start}
+.grp{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:10px 12px;margin:0 0 14px;box-shadow:var(--shadow)}
+.grp-mini{margin:8px 0 0;border-radius:14px;box-shadow:none}
+.grp-txt{flex:1;min-width:0}
+.grp-txt b{display:block;font-size:12.5px;font-weight:900;color:var(--ink)}
+.grp-txt span{display:block;font-size:11px;color:var(--muted);line-height:1.6}
+.grp-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:12px;
+  background:linear-gradient(135deg,#12A05A,#0B6B37);color:#fff;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.grp-btn svg{width:16px;height:16px;fill:currentColor}
+
+/* ---------- عدّاد الخصم ---------- */
+.cd{background:var(--grad);color:#fff;border-radius:18px;padding:12px 14px;margin:0 0 14px;
+  box-shadow:0 14px 26px -18px rgba(15,118,110,.95)}
+.cd-mini{padding:10px 12px;margin:10px 0 0;border-radius:14px;box-shadow:none}
+.cd-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cd-top b{font-size:13.5px;font-weight:900}
+.cd-code{font-size:11px;font-weight:800;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.cd-timer{display:flex;gap:8px}
+.cd-u{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:12px;
+  padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cd-u i{font-style:normal;font-size:19px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.cd-u em{font-style:normal;font-size:9.5px;font-weight:700;opacity:.9}
+.cd-mini .cd-u i{font-size:16px}
+.cd-mini .cd-u em{font-size:9px}
+
 /* ---------- المتصفح الداخلي (واتساب وغيره) ---------- */
 a.btn{text-decoration:none}
 .urlbox{margin-top:10px}
@@ -398,9 +426,10 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     <div class="sec-title">
       <h2>الأكثر طلبًا</h2>
-      <button class="link" type="button" data-go="packages">شوف الكل</button>
     </div>
+    <p class="best-note">دي أشهر الباقات — وفيه غيرها كتير في «الباقات»</p>
     <div class="grid" id="home-best"></div>
+    <button class="btn btn-gold btn-block" type="button" id="home-best-all" data-go="packages" style="margin-top:14px">شوف كل الباقات</button>
 
     <div class="sec-title"><h2>ليه حمو ستور؟</h2></div>
     <div class="block">
@@ -448,6 +477,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
         <input id="code-input" type="text" placeholder="معاك كود خصم؟ اكتبه هنا" autocomplete="off" spellcheck="false" aria-label="كود الخصم">
         <button class="btn btn-ghost" type="button" id="code-apply" style="min-height:50px;padding:0 16px">تطبيق</button>
       </div>
+      <div class="cd cd-mini" id="cart-cd" hidden></div>
+      <div class="grp grp-mini" id="cart-grp" hidden></div>
       <p class="hint" id="code-hint">الكود اختياري، ومش لازم عشان تبعت الأوردر.</p>
       <p class="err" id="code-err">الكود مش صح.</p>
       <p class="note-line" id="code-ok" hidden></p>
@@ -481,6 +512,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
       <p>الباقات اللي معلّم عليها «الأكثر طلبًا» في الشيت بتظهر هنا. ولو معاك كود خصم من المتجر، اكتبه في السلة قبل ما تبعت الأوردر.</p>
       <button class="btn btn-gold" type="button" data-go="packages">اختار باقتك</button>
     </div>
+    <div class="cd" id="offers-cd" hidden></div>
+    <div class="grp" id="offers-grp" hidden></div>
     <div class="sec-title"><h2>أقوى العروض</h2></div>
     <div class="grid" id="offers-grid"></div>
   </section>
@@ -777,6 +810,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   var LS_CART = 'hamo_cart_v1', LS_CUST = 'hamo_cust_v1', LS_CODE = 'hamo_code_v1',
       LS_REF = 'hamo_ref_v1', LS_ORDERS = 'hamo_orders_v1', LS_PROMO = 'hamo_promo_v1';
   var ORDERS_URL = '';
+  /* رابط جروب الواتس (من «الإعدادات»)، فاضي = الدعوة مش بتظهر خالص */
+  var GROUP_URL = '';
   /* أرقام الواتساب لكل شبكة، بتتقري من تبويب «الإعدادات». فاضية = الرقم القديم */
   var NET_PHONES = { et: '', vf: '', or: '', we: '' };
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -1131,6 +1166,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (/شغال|مفعل|حاله/.test(n)) return 'enabled';
     if (/ينتهي|ينتهى|لحد/.test(n)) return 'to';
     if (/يبدا|ابتداء|من/.test(n)) return 'from';
+    if (/جروب|جروپ|group/.test(n)) return 'group';
     if (/رابط|لينك/.test(n)) return 'endpoint';
     if (/رقم|واتس|phone|whats/.test(n)) {
       if (/اتصالات|etisalat/.test(n)) return 'num:et';
@@ -1172,6 +1208,13 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     setTimeout(function () { bar.classList.add('on'); }, 20);
   }
 
+  /* رابط جروب الواتس من تبويب «الإعدادات» - فاضي أو مش سليم = مفيش دعوة للجروب */
+  function okGroup(u) {
+    u = String(u == null ? '' : u).trim();
+    if (!u) return '';
+    if (!/^https?:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{6,}/i.test(u)) return '';
+    return u.replace(/^http:/i, 'https:');
+  }
   function applySettings(table) {
     var pairs = [];
     if (table) {
@@ -1203,6 +1246,9 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
 
     var ep = String(map.endpoint || '').trim();
     ORDERS_URL = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(ep) ? ep : '';
+
+    GROUP_URL = okGroup(map.group);
+    try { cdTick(); } catch (e) {}
 
     NET_PHONES.et = okPhone(map['num:et']);
     NET_PHONES.vf = okPhone(map['num:vf']);
@@ -1550,6 +1596,11 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     var best = state.packages.filter(function (p) { return p.featured && !p.soldOut; });
     if (!best.length) best = state.packages.filter(function (p) { return !p.soldOut; }).slice(0, 2);
     best.slice(0, 4).forEach(function (p) { box.appendChild(cardEl(p)); });
+    var allBtn = document.getElementById('home-best-all');
+    if (allBtn) {
+      var avail = state.packages.filter(function (p) { return !p.soldOut; }).length;
+      allBtn.textContent = 'شوف كل الباقات' + (avail ? ' (' + avail + ')' : '');
+    }
   }
 
   function renderOffers() {
@@ -1559,6 +1610,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (!feat.length) feat = state.packages.filter(function (p) { return !p.soldOut; });
     if (!feat.length) { box.appendChild(el('p', 'empty', 'مفيش عروض دلوقتي.')); return; }
     feat.forEach(function (p) { box.appendChild(cardEl(p)); });
+    cdTick();
   }
 
   /* ================== السلة ================== */
@@ -1599,15 +1651,50 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     for (var i = 0; i < OFF_WORDS.length; i++) { if (norm(OFF_WORDS[i]) === k) return true; }
     return false;
   }
+  /* تاريخ لوحده = شغال لآخر اليوم. ولو معاه وقت = بيقف على الوقت ده.
+     بيقبل: 2026-12-11 21:00 / 11/12/2026 21:00 / 11-12-2026 9:00 م / 2026-12-11T21:00
+     وأي حاجة مش مفهومة بترجع -1 (يعني الكود بيقف، مش بيشتغل بالغلط). */
   function couponExpiry(txt) {
-    var t = String(txt || '').trim();
+    var t = String(txt == null ? '' : txt)
+      .replace(/[\u200e\u200f\u061c\u202a-\u202e]/g, '')
+      .replace(/\u00a0/g, ' ')
+      .trim();
     if (!t) return 0;
-    var m, y = 0, mo = 0, d = 0;
-    m = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
-    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
-    else if ((m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/))) { d = +m[1]; mo = +m[2]; y = +m[3]; if (mo > 12 && d <= 12) { var sw = d; d = mo; mo = sw; } }
+    var m, y = 0, mo = 0, d = 0, hh = 23, mi = 59, ss = 59, rest = '';
+    /* صيغة جوجل: Date(2026,11,11,21,0,0) */
+    m = t.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})(?:,(\d{1,2}),(\d{1,2}),(\d{1,2}))?/);
+    if (m) {
+      y = +m[1]; mo = +m[2] + 1; d = +m[3];
+      if (m[4] != null) { hh = +m[4]; mi = +m[5]; ss = +m[6]; }
+      rest = t.slice(m[0].length);
+    } else if ((m = t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) {
+      y = +m[1]; mo = +m[2]; d = +m[3];
+      rest = t.slice(m[0].length);
+    } else if ((m = t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/))) {
+      d = +m[1]; mo = +m[2]; y = +m[3];
+      if (mo > 12 && d <= 12) { var sw = d; d = mo; mo = sw; }
+      rest = t.slice(m[0].length);
+    } else {
+      return -1;
+    }
     if (!y || !mo || !d || mo > 12 || d > 31) return -1;
-    return new Date(y, mo - 1, d, 23, 59, 59).getTime();
+    /* جزء الوقت (اختياري) */
+    rest = rest.replace(/^[\sTt,،]+/, '').replace(/^(?:الساعة|الساعه)\s*/, '');
+    if (rest) {
+      var tm = rest.match(/^(\d{1,2})[:.](\d{1,2})(?:[:.](\d{1,2}))?\s*(am|pm|ص|م|صباحا|صباحاً|مساء|مساءً)?/i);
+      if (tm) {
+        hh = +tm[1]; mi = +tm[2]; ss = tm[3] ? +tm[3] : 0;
+        var ap = String(tm[4] || '').toLowerCase();
+        if (ap === 'pm' || ap === 'م' || ap.indexOf('مساء') === 0) { if (hh < 12) hh += 12; }
+        else if (ap === 'am' || ap === 'ص' || ap.indexOf('صباح') === 0) { if (hh === 12) hh = 0; }
+      }
+    }
+    if (hh > 23 || mi > 59 || ss > 59) return -1;
+    var dt = new Date(y, mo - 1, d, hh, mi, ss);
+    if (isNaN(dt.getTime())) return -1;
+    /* تاريخ مش موجود في التقويم (زي 31/2) مايتقبلش */
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return -1;
+    return dt.getTime();
   }
   function couponByCode(code) {
     var k = norm(code);
@@ -1635,6 +1722,101 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (st.status === 'min') return 'الكود شغال من أول ' + money(st.c.min) + '.';
     return 'الكود مش صح، اتأكد منه.';
   }
+  /* ================== العدّاد التنازلي للخصم ================== */
+  /* الكوبون اللي العدّاد بيتكلم عنه: الكود اللي في السلة لو معاه وقت، وإلا أقرب عرض شغال معاه وقت */
+  function couponLive(c) {
+    return !!(c && c.active && c.exp > 0 && c.pct > 0 && Date.now() < c.exp);
+  }
+  function countdownCoupon() {
+    if (!state.couponsLoaded) return null;
+    if (state.code) {
+      var mine = couponByCode(state.code);
+      if (couponLive(mine)) return mine;
+    }
+    var best = null;
+    for (var i = 0; i < state.coupons.length; i++) {
+      var x = state.coupons[i];
+      if (!couponLive(x)) continue;
+      if (!best || x.exp < best.exp) best = x;
+    }
+    return best;
+  }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+
+  var CD_HOSTS = ['offers-cd', 'cart-cd'], CD_REF = {};
+  var GRP_HOSTS = ['offers-grp', 'cart-grp'], GRP_REF = {};
+  function grpBuild(host) {
+    host.innerHTML = '<div class="grp-txt"><b>مش معاك كود؟</b>' +
+      '<span>انضم للجروب وهتلاقي الكود فيه</span></div>' +
+      '<a class="grp-btn" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4.4-2.9 10 10 0 0 1-2-3.2c-.2-.6-.2-1.2 0-1.7.2-.4.7-1 .9-1.2.2-.2.4-.2.6-.2h.4c.2 0 .4 0 .5.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.1-.3.3-.1.5.5.9 1.1 1.6 1.9 2.1.5.4 1 .6 1.3.7.2.1.4.1.6-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.4.1.2.1.7-.1 1.3Z"/></svg>' +
+      'افتح الجروب</a>';
+    return host.querySelector('.grp-btn');
+  }
+  function cdBuild(host) {
+    host.innerHTML = '<div class="cd-top"><b class="cd-title"></b><span class="cd-code"></span></div>' +
+      '<div class="cd-timer">' +
+        '<span class="cd-u"><i class="cd-h">00</i><em>ساعة</em></span>' +
+        '<span class="cd-u"><i class="cd-m">00</i><em>دقيقة</em></span>' +
+        '<span class="cd-u"><i class="cd-s">00</i><em>ثانية</em></span>' +
+      '</div>';
+    return {
+      title: host.querySelector('.cd-title'), code: host.querySelector('.cd-code'),
+      h: host.querySelector('.cd-h'), m: host.querySelector('.cd-m'), s: host.querySelector('.cd-s')
+    };
+  }
+  function cdRefs(id) {
+    var host = document.getElementById(id);
+    if (!host) return null;
+    if (!CD_REF[id] || !host.firstChild) CD_REF[id] = cdBuild(host);
+    return { host: host, r: CD_REF[id] };
+  }
+  /* بيرسم العدّاد في المكانين ويرجّع الثواني الباقية (0 = مفيش عرض شغال) */
+  function cdTick() {
+    var c = countdownCoupon();
+    var left = c ? Math.max(0, c.exp - Date.now()) : 0;
+    var secs = Math.floor(left / 1000);
+    for (var i = 0; i < CD_HOSTS.length; i++) {
+      var box = cdRefs(CD_HOSTS[i]);
+      if (!box) continue;
+      if (!c || left <= 0) { box.host.hidden = true; continue; }
+      box.host.hidden = false;
+      box.r.title.textContent = 'خصم ' + c.pct + '%';
+      box.r.code.textContent = 'كود ' + c.code;
+      box.r.h.textContent = two(Math.floor(secs / 3600));
+      box.r.m.textContent = two(Math.floor((secs % 3600) / 60));
+      box.r.s.textContent = two(secs % 60);
+    }
+    /* دعوة الجروب: بتظهر مع العدّاد بس، ومش بتظهر خالص لو الرابط مش متسجل */
+    for (var j = 0; j < GRP_HOSTS.length; j++) {
+      var gh = document.getElementById(GRP_HOSTS[j]);
+      if (!gh) continue;
+      if (!GROUP_URL || !c || left <= 0) { gh.hidden = true; continue; }
+      if (!GRP_REF[GRP_HOSTS[j]] || !gh.firstChild) GRP_REF[GRP_HOSTS[j]] = grpBuild(gh);
+      var gb = GRP_REF[GRP_HOSTS[j]];
+      if (gb && gb.getAttribute('href') !== GROUP_URL) gb.setAttribute('href', GROUP_URL);
+      gh.hidden = false;
+    }
+    return left;
+  }
+  var cdTimer = null, cdLastLeft = 0;
+  function cdStart() {
+    if (cdTimer) { cdTick(); return; }
+    cdTick();
+    cdTimer = setInterval(function () {
+      var left = cdTick();
+      /* خلص الوقت: نشيل الخصم من السلة ونخفي العدّاد */
+      if (cdLastLeft > 0 && left <= 0) {
+        cdLastLeft = 0;
+        try { renderCart(); } catch (e) {}
+        try { renderOffers(); } catch (e) {}
+        cdTick();
+        return;
+      }
+      cdLastLeft = left;
+    }, 1000);
+  }
+
   function discPercent() {
     var st = couponState();
     return st.status === 'ok' ? st.pct : 0;
@@ -1739,6 +1921,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     if (cn && !cn.value && state.customer.name) cn.value = state.customer.name;
     if (cp && !cp.value && state.customer.phone) cp.value = state.customer.phone;
     updateBadges();
+    cdTick();
   }
 
   /* ================== الأوردر ================== */
@@ -2646,6 +2829,7 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
     fbAccountInit();
     initPicker();
     renderCart();
+    cdStart();
     renderHistory();
     renderReviews();
     initQR();
@@ -2661,6 +2845,8 @@ footer{max-width:720px;margin:22px auto 0;padding:0 16px 10px;text-align:center;
   window.HamoStore = {
     cfg: CFG, state: state, samples: SAMPLES,
     parseGviz: parseGviz, gvizUrl: gvizUrl, money: money,
+    couponExpiry: couponExpiry, countdownCoupon: countdownCoupon, cdTick: cdTick,
+    okGroup: okGroup, setGroup: function (u) { GROUP_URL = okGroup(u); cdTick(); return GROUP_URL; },
     addToCart: addToCart, subtotal: subtotal, grandTotal: grandTotal,
     orderMessage: orderMessage, buildWaLink: buildWaLink, waNumber: waNumber,
     waForKey: waForKey, waForNetwork: waForNetwork, cartNetwork: cartNetwork, netPhones: NET_PHONES,
